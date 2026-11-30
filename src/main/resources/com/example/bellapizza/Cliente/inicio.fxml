@@ -18,7 +18,7 @@
                </children>
             </AnchorPane>
          </top>
-         <center>
+         <bottom>
             <AnchorPane prefHeight="160.0" prefWidth="600.0" BorderPane.alignment="CENTER">
                <children>
                   <Button contentDisplay="BOTTOM" layoutX="14.0" layoutY="47.0" mnemonicParsing="false" prefHeight="101.0" prefWidth="163.0" text="Nuestra carta" textAlignment="JUSTIFY" textOverrun="CLIP">
@@ -46,6 +46,6 @@
                   </Button>
                </children>
             </AnchorPane>
-         </center></BorderPane>
+         </bottom></BorderPane>
    </children>
 </StackPane>

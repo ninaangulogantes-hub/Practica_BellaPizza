@@ -1,5 +1,7 @@
 package com.example.bellapizza;
 
+import com.example.bellapizza.BD.ClienteDAO;
+import com.example.bellapizza.entities.Cliente;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -11,10 +13,9 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.sql.SQLException;
 
 public class InicioController {
-    @FXML
-    private Label welcomeText;
 
     @FXML
     private TextField txtNombre;
@@ -23,6 +24,7 @@ public class InicioController {
 
     @FXML
     public void registrarse(ActionEvent actionEvent) throws IOException {
+
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("registro.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 600, 400);
 
@@ -34,6 +36,19 @@ public class InicioController {
 
     }
 
-    public void entrar(ActionEvent actionEvent) {
+    public void entrar(ActionEvent actionEvent) throws SQLException, IOException {
+        String nombre = txtNombre.getText(), contrasena = txtContrasena.getText();
+
+        if(ClienteDAO.iniciarSesion(nombre,contrasena) && ){
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("registro.fxml"));
+            Scene scene = new Scene(fxmlLoader.load(), 600, 400);
+
+            Stage stage = (Stage) ((Node) (actionEvent.getSource())).getScene().getWindow();
+
+            stage.setTitle("Registro");
+            stage.setScene(scene);
+            stage.show();
+
+        }
     }
 }
