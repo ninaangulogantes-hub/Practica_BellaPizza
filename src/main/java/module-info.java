@@ -5,5 +5,6 @@ module com.example.bellapizza {
 
 
     opens com.example.bellapizza to javafx.fxml;
+    opens com.example.bellapizza.cliente to javafx.fxml;
     exports com.example.bellapizza;
 }
