@@ -12,21 +12,23 @@
             <AnchorPane>
                <children>
                   <Label layoutX="71.0" layoutY="60.0" text="Disfruta de nuestras deliciosas pizzas" />
-                  <ImageView fitHeight="155.0" fitWidth="600.0" layoutX="-3.0" layoutY="-2.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fitHeight="200.0" fitWidth="600.0" opacity="0.25" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/inicioHeader.png" />
+                     </image></ImageView>
                   <Label layoutX="71.0" layoutY="39.0" text="Bienvenido a BellaPizza" />
-                  <ImageView fitHeight="194.0" fitWidth="600.0" pickOnBounds="true" preserveRatio="true" />
                </children>
             </AnchorPane>
          </top>
          <bottom>
-            <AnchorPane prefHeight="160.0" prefWidth="600.0" BorderPane.alignment="CENTER">
+            <AnchorPane prefHeight="201.0" prefWidth="600.0" BorderPane.alignment="CENTER">
                <children>
                   <Button contentDisplay="BOTTOM" layoutX="14.0" layoutY="47.0" mnemonicParsing="false" onAction="#abrirCarta" prefHeight="101.0" prefWidth="163.0" text="Nuestra carta" textAlignment="JUSTIFY" textOverrun="CLIP">
                      <font>
                         <Font name="System Bold Italic" size="12.0" />
                      </font>
                      <graphic>
-                        <ImageView fitHeight="63.0" fitWidth="108.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="60.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@../images/pizzaInicio.png" />
                            </image></ImageView>
@@ -36,7 +38,10 @@
                         <Font name="System Bold Italic" size="12.0" />
                      </font>
                      <graphic>
-                        <ImageView fitHeight="40.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true" />
+                        <ImageView fitHeight="63.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../images/iconoPedidos.png" />
+                           </image></ImageView>
                      </graphic>
                   </Button>
                   <Button contentDisplay="BOTTOM" layoutX="422.0" layoutY="47.0" mnemonicParsing="false" onAction="#abrirPerfil" prefHeight="101.0" prefWidth="163.0" text="Mi perfil" textAlignment="JUSTIFY" textOverrun="CLIP">
@@ -44,7 +49,10 @@
                         <Font name="System Bold Italic" size="12.0" />
                      </font>
                      <graphic>
-                        <ImageView fitHeight="40.0" fitWidth="38.0" pickOnBounds="true" preserveRatio="true" />
+                        <ImageView fitHeight="60.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../images/iconoPerfil.png" />
+                           </image></ImageView>
                      </graphic>
                   </Button>
                </children>

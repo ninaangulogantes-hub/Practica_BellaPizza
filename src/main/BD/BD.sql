@@ -14,6 +14,7 @@ CREATE TABLE usuarios (
     );
     /*Comprobamos que se ha creado*/
     select * from usuarios;
+
     /*Cremos la tabla de pizzas*/
   create table pizzas (
 id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
@@ -23,6 +24,7 @@ precio DECIMAL(8,2) NOT NULL,
 imagen VARCHAR (255) NOT NULL,
 activa BOOLEAN NOT NULL
 );
+
   /*Cremos la tabla de pedidos*/
 CREATE TABLE pedidos (
 id INT PRIMARY KEY AUTO_INCREMENT NOT NULL,
