@@ -11,12 +11,18 @@
          <top>
             <AnchorPane>
                <children>
-                  <Label layoutX="71.0" layoutY="60.0" text="Disfruta de nuestras deliciosas pizzas" />
+                  <Label layoutX="71.0" layoutY="60.0" text="Disfruta de nuestras deliciosas pizzas">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font></Label>
                   <ImageView fitHeight="200.0" fitWidth="600.0" opacity="0.25" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../images/inicioHeader.png" />
                      </image></ImageView>
-                  <Label layoutX="71.0" layoutY="39.0" text="Bienvenido a BellaPizza" />
+                  <Label layoutX="71.0" layoutY="39.0" text="Bienvenido a BellaPizza">
+                     <font>
+                        <Font name="Inter Regular" size="24.0" />
+                     </font></Label>
                </children>
             </AnchorPane>
          </top>
@@ -25,7 +31,7 @@
                <children>
                   <Button contentDisplay="BOTTOM" layoutX="14.0" layoutY="47.0" mnemonicParsing="false" onAction="#abrirCarta" prefHeight="101.0" prefWidth="163.0" text="Nuestra carta" textAlignment="JUSTIFY" textOverrun="CLIP">
                      <font>
-                        <Font name="System Bold Italic" size="12.0" />
+                        <Font name="Inter Regular" size="14.0" />
                      </font>
                      <graphic>
                         <ImageView fitHeight="60.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
@@ -35,7 +41,7 @@
                      </graphic></Button>
                   <Button contentDisplay="BOTTOM" layoutX="212.0" layoutY="47.0" mnemonicParsing="false" onAction="#abrirPedidos" prefHeight="101.0" prefWidth="163.0" text="Mis pedidos" textAlignment="JUSTIFY" textOverrun="CLIP">
                      <font>
-                        <Font name="System Bold Italic" size="12.0" />
+                        <Font name="Inter Regular" size="14.0" />
                      </font>
                      <graphic>
                         <ImageView fitHeight="63.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
@@ -46,7 +52,7 @@
                   </Button>
                   <Button contentDisplay="BOTTOM" layoutX="422.0" layoutY="47.0" mnemonicParsing="false" onAction="#abrirPerfil" prefHeight="101.0" prefWidth="163.0" text="Mi perfil" textAlignment="JUSTIFY" textOverrun="CLIP">
                      <font>
-                        <Font name="System Bold Italic" size="12.0" />
+                        <Font name="Inter Regular" size="14.0" />
                      </font>
                      <graphic>
                         <ImageView fitHeight="60.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
