@@ -1,11 +1,99 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
-
+<?import javafx.scene.text.*?>
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.cliente.CartaController">
    <children>
-      <Button fx:id="boton" layoutX="274.0" layoutY="167.0" mnemonicParsing="false" text="Button" />
+      <VBox alignment="CENTER" layoutX="47.0" layoutY="117.0" prefHeight="179.0" prefWidth="183.0">
+         <children>
+            <ImageView fitHeight="110.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/cliente/carta/4quesos.png" />
+               </image></ImageView>
+            <Label fx:id="labelQueso" prefHeight="17.0" prefWidth="187.0">
+               <font>
+                  <Font name="Inter Regular" size="12.0" />
+               </font>
+            </Label>
+            <Label fx:id="precioQueso" prefHeight="17.0" prefWidth="193.0">
+               <font>
+                  <Font name="Inter Regular" size="12.0" />
+               </font>
+            </Label>
+            <Button mnemonicParsing="false" onAction="#comprarQueso" prefHeight="35.0" prefWidth="131.0" text="Comprar">
+               <font>
+                  <Font name="Inter Semi Bold" size="14.0" />
+               </font>
+            </Button>
+         </children>
+      </VBox>
+      <VBox alignment="CENTER" layoutX="239.0" layoutY="117.0" prefHeight="179.0" prefWidth="185.0">
+         <children>
+            <ImageView fitHeight="110.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/cliente/carta/atun.png" />
+               </image></ImageView>
+            <Label fx:id="labelAtun" prefHeight="17.0" prefWidth="187.0">
+               <font>
+                  <Font name="Inter Regular" size="12.0" />
+               </font>
+            </Label>
+            <Label fx:id="precioAtun" prefHeight="17.0" prefWidth="193.0">
+               <font>
+                  <Font name="Inter Regular" size="12.0" />
+               </font>
+            </Label>
+            <Button mnemonicParsing="false" onAction="#comprarAtun" prefHeight="35.0" prefWidth="131.0" text="Comprar">
+               <font>
+                  <Font name="Inter Semi Bold" size="14.0" />
+               </font>
+            </Button>
+         </children>
+      </VBox>
+      <VBox alignment="CENTER" layoutX="462.0" layoutY="117.0" prefHeight="179.0" prefWidth="183.0">
+         <children>
+            <ImageView fitHeight="110.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/cliente/carta/pepperoni.png" />
+               </image></ImageView>
+            <Label fx:id="labelPepperoni" prefHeight="17.0" prefWidth="187.0">
+               <font>
+                  <Font name="Inter Regular" size="12.0" />
+               </font>
+            </Label>
+            <Label fx:id="precioPepperoni" prefHeight="17.0" prefWidth="193.0">
+               <font>
+                  <Font name="Inter Regular" size="12.0" />
+               </font>
+            </Label>
+            <Button mnemonicParsing="false" onAction="#comprarPepperoni" prefHeight="35.0" prefWidth="131.0" text="Comprar">
+               <font>
+                  <Font name="Inter Semi Bold" size="14.0" />
+               </font>
+            </Button>
+         </children>
+      </VBox>
+      <Label layoutX="81.0" layoutY="34.0" prefHeight="30.0" prefWidth="185.0" text="Nuestra carta">
+         <font>
+            <Font name="Inter Regular" size="24.0" />
+         </font>
+      </Label>
+      <ImageView fitHeight="74.0" fitWidth="77.0" layoutX="14.0" layoutY="12.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/cliente/inicio/iconoPedidos.png" />
+         </image></ImageView>
+      <ImageView fitHeight="46.0" fitWidth="41.0" layoutX="533.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/cliente/inicio/iconoPerfil.png" />
+         </image>
+      </ImageView>
+      <Label layoutX="574.0" layoutY="26.0">
+         <font>
+            <Font name="Inter Regular" size="12.0" />
+         </font>
+      </Label>
    </children>
 </AnchorPane>

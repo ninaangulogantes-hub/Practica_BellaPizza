@@ -18,7 +18,7 @@
       <Button layoutX="416.0" layoutY="279.0" mnemonicParsing="false" onAction="#registrarse" text="Registrarse" />
       <ImageView fitHeight="407.0" fitWidth="328.0" layoutX="-5.0" layoutY="-5.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@images/LoginIzq.jpg" />
+            <Image url="@images/inicio/LoginIzq.jpg" />
          </image></ImageView>
    </children>
 </AnchorPane>

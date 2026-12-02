@@ -24,6 +24,7 @@ public class InicioController {
     private TextField txtContrasena;
 
 
+
     @FXML
     public void registrarse(ActionEvent actionEvent) throws IOException {
 
@@ -48,7 +49,7 @@ public class InicioController {
 
         if (ClienteDAO.iniciarSesion(nombre, contrasena)) {
 
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/example/bellapizza/Cliente/inicio.fxml"));
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/example/bellapizza/cliente/drawer.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 600, 400);
 
             Stage stage = (Stage) ((Node) (actionEvent.getSource())).getScene().getWindow();

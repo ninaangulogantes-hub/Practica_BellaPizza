@@ -8,61 +8,70 @@
 <StackPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.cliente.InicioController">
    <children>
       <BorderPane prefHeight="200.0" prefWidth="200.0">
-         <top>
-            <AnchorPane>
+         <center>
+            <StackPane prefHeight="403.0" prefWidth="534.0" BorderPane.alignment="CENTER">
                <children>
-                  <Label layoutX="71.0" layoutY="60.0" text="Disfruta de nuestras deliciosas pizzas">
-                     <font>
-                        <Font name="System Bold" size="12.0" />
-                     </font></Label>
-                  <ImageView fitHeight="200.0" fitWidth="600.0" opacity="0.25" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../images/inicioHeader.png" />
-                     </image></ImageView>
-                  <Label layoutX="71.0" layoutY="39.0" text="Bienvenido a BellaPizza">
-                     <font>
-                        <Font name="Inter Regular" size="24.0" />
-                     </font></Label>
+                  <AnchorPane prefHeight="403.0" prefWidth="595.0">
+                     <children>
+                        <Label layoutX="71.0" layoutY="60.0" text="Disfruta de nuestras deliciosas pizzas">
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Label>
+                        <ImageView fitHeight="204.0" fitWidth="607.0" opacity="0.25" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@../images/cliente/inicio/inicioHeader.png" />
+                           </image>
+                        </ImageView>
+                        <Label layoutX="30.0" layoutY="30.0" text="Bienvenido a BellaPizza">
+                           <font>
+                              <Font name="Inter Regular" size="24.0" />
+                           </font>
+                        </Label>
+                        <AnchorPane layoutY="207.0" prefHeight="195.0" prefWidth="632.0">
+                           <children>
+                              <Button contentDisplay="BOTTOM" layoutX="430.0" layoutY="47.0" mnemonicParsing="false" onAction="#abrirPerfil" prefHeight="101.0" prefWidth="163.0" text="Mi perfil" textAlignment="JUSTIFY" textOverrun="CLIP">
+                                 <font>
+                                    <Font name="Inter Regular" size="14.0" />
+                                 </font>
+                                 <graphic>
+                                    <ImageView fitHeight="68.0" fitWidth="92.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../images/cliente/inicio/iconoPerfil.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                              </Button>
+                              <Button contentDisplay="BOTTOM" layoutX="234.0" layoutY="47.0" mnemonicParsing="false" onAction="#abrirPedidos" prefHeight="101.0" prefWidth="163.0" text="Mis pedidos" textAlignment="JUSTIFY" textOverrun="CLIP">
+                                 <font>
+                                    <Font name="Inter Regular" size="14.0" />
+                                 </font>
+                                 <graphic>
+                                    <ImageView fitHeight="63.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../images/cliente/inicio/iconoPedidos.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                              </Button>
+                              <Button contentDisplay="BOTTOM" layoutX="37.0" layoutY="47.0" mnemonicParsing="false" onAction="#abrirCarta" prefHeight="101.0" prefWidth="163.0" text="Nuestra carta" textAlignment="JUSTIFY" textOverrun="CLIP">
+                                 <font>
+                                    <Font name="Inter Regular" size="14.0" />
+                                 </font>
+                                 <graphic>
+                                    <ImageView fitHeight="60.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../images/cliente/inicio/pizzaInicio.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                              </Button>
+                           </children>
+                        </AnchorPane>
+                     </children>
+                  </AnchorPane>
                </children>
-            </AnchorPane>
-         </top>
-         <bottom>
-            <AnchorPane prefHeight="201.0" prefWidth="600.0" BorderPane.alignment="CENTER">
-               <children>
-                  <Button contentDisplay="BOTTOM" layoutX="14.0" layoutY="47.0" mnemonicParsing="false" onAction="#abrirCarta" prefHeight="101.0" prefWidth="163.0" text="Nuestra carta" textAlignment="JUSTIFY" textOverrun="CLIP">
-                     <font>
-                        <Font name="Inter Regular" size="14.0" />
-                     </font>
-                     <graphic>
-                        <ImageView fitHeight="60.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../images/pizzaInicio.png" />
-                           </image></ImageView>
-                     </graphic></Button>
-                  <Button contentDisplay="BOTTOM" layoutX="212.0" layoutY="47.0" mnemonicParsing="false" onAction="#abrirPedidos" prefHeight="101.0" prefWidth="163.0" text="Mis pedidos" textAlignment="JUSTIFY" textOverrun="CLIP">
-                     <font>
-                        <Font name="Inter Regular" size="14.0" />
-                     </font>
-                     <graphic>
-                        <ImageView fitHeight="63.0" fitWidth="70.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../images/iconoPedidos.png" />
-                           </image></ImageView>
-                     </graphic>
-                  </Button>
-                  <Button contentDisplay="BOTTOM" layoutX="422.0" layoutY="47.0" mnemonicParsing="false" onAction="#abrirPerfil" prefHeight="101.0" prefWidth="163.0" text="Mi perfil" textAlignment="JUSTIFY" textOverrun="CLIP">
-                     <font>
-                        <Font name="Inter Regular" size="14.0" />
-                     </font>
-                     <graphic>
-                        <ImageView fitHeight="60.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../images/iconoPerfil.png" />
-                           </image></ImageView>
-                     </graphic>
-                  </Button>
-               </children>
-            </AnchorPane>
-         </bottom></BorderPane>
+            </StackPane>
+         </center></BorderPane>
    </children>
 </StackPane>
