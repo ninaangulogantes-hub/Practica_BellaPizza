@@ -7,7 +7,7 @@
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.cliente.CartaController">
    <children>
-      <VBox alignment="CENTER" layoutX="47.0" layoutY="117.0" prefHeight="179.0" prefWidth="183.0">
+      <VBox alignment="CENTER" layoutX="14.0" layoutY="117.0" prefHeight="179.0" prefWidth="183.0">
          <children>
             <ImageView fitHeight="110.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
                <image>
@@ -30,7 +30,7 @@
             </Button>
          </children>
       </VBox>
-      <VBox alignment="CENTER" layoutX="239.0" layoutY="117.0" prefHeight="179.0" prefWidth="185.0">
+      <VBox alignment="CENTER" layoutX="214.0" layoutY="117.0" prefHeight="179.0" prefWidth="185.0">
          <children>
             <ImageView fitHeight="110.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
                <image>
@@ -53,7 +53,7 @@
             </Button>
          </children>
       </VBox>
-      <VBox alignment="CENTER" layoutX="462.0" layoutY="117.0" prefHeight="179.0" prefWidth="183.0">
+      <VBox alignment="CENTER" layoutX="410.0" layoutY="117.0" prefHeight="179.0" prefWidth="183.0">
          <children>
             <ImageView fitHeight="110.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
                <image>
@@ -85,12 +85,12 @@
          <image>
             <Image url="@../images/cliente/inicio/iconoPedidos.png" />
          </image></ImageView>
-      <ImageView fitHeight="46.0" fitWidth="41.0" layoutX="533.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="46.0" fitWidth="41.0" layoutX="470.0" layoutY="29.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/cliente/inicio/iconoPerfil.png" />
          </image>
       </ImageView>
-      <Label layoutX="574.0" layoutY="26.0">
+      <Label fx:id="labelUsuario" layoutX="511.0" layoutY="41.0" prefHeight="15.0" prefWidth="54.0">
          <font>
             <Font name="Inter Regular" size="12.0" />
          </font>

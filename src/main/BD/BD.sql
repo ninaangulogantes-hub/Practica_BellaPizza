@@ -22,7 +22,7 @@ nombre VARCHAR(100) NOT NULL,
 descripcion VARCHAR(255) NOT NULL,
 precio DECIMAL(8,2) NOT NULL,
 imagen VARCHAR (255) NOT NULL,
-activa BOOLEAN NOT NULL
+activa BOOLEAN NOT NULL 
 );
 
   /*Cremos la tabla de pedidos*/
@@ -40,3 +40,11 @@ FOREIGN KEY (id_usuario) REFERENCES usuarios(id),
 CONSTRAINT fk_pedidos_pizza 
 FOREIGN KEY (id_pizza) REFERENCES pizzas(id)
 );
+
+use bella_pizza;
+
+select * from pizzas;
+
+insert into pizzas values (1,"Cuatro quesos","Deliciosa pizza 4 quesos -Gorgonzola, Mozzarela, Parmesano, Roquefort-",12.90,"src/main/resources/com/example/bellapizza/images/cliente/carta/4quesos.png",true);
+insert into pizzas values (2,"Atún","Deliciosa pizza de atún -Atún, Tomate fresco, Parmesano, Aceitunas negras-",13.90,"src/main/resources/com/example/bellapizza/images/cliente/carta/atun.png",true);
+insert into pizzas values (3,"Pepperoni","Deliciosa pizza pepperoni -Pepperoni, Mozzarela, Chili, Masa fresca-",14.90,"src/main/resources/com/example/bellapizza/images/cliente/carta/pepperoni.png",true);

@@ -17,6 +17,7 @@ import java.io.IOException;
 public class DrawerController {
     @FXML
     private StackPane contenedorContenido;
+
     @FXML
     public void initialize() {
         cargarVista("/com/example/bellapizza/cliente/inicio.fxml");
@@ -61,5 +62,9 @@ public class DrawerController {
         stage.setTitle("Registro");
         stage.setScene(scene);
         stage.show();
+    }
+
+
+    public void enviarDatos(String text) {
     }
 }

@@ -1,6 +1,7 @@
 package com.example.bellapizza;
 
 import com.example.bellapizza.BD.ClienteDAO;
+import com.example.bellapizza.cliente.DrawerController;
 import com.example.bellapizza.entities.Cliente;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -23,7 +24,7 @@ public class InicioController {
     @FXML
     private TextField txtContrasena;
 
-
+    public static String usuario;
 
     @FXML
     public void registrarse(ActionEvent actionEvent) throws IOException {
@@ -53,7 +54,7 @@ public class InicioController {
             Scene scene = new Scene(fxmlLoader.load(), 600, 400);
 
             Stage stage = (Stage) ((Node) (actionEvent.getSource())).getScene().getWindow();
-
+            
             stage.setTitle("Registro");
             stage.setScene(scene);
             stage.show();

@@ -29,9 +29,14 @@ public class CartaController {
     public Label labelPepperoni;
     @FXML
     public Label precioPepperoni;
+    @FXML
+    public Label labelUsuario;
+
+    String usuario = "";
 
     @FXML
     public void initialize() {
+
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Error al cargar la carta");
         try {
@@ -80,7 +85,10 @@ public class CartaController {
         }
 
     }
-
+    public void enviarDatos(String text) {
+        this.usuario = text;
+        labelUsuario.setText(usuario);
+    }
     public void comprarAtun(ActionEvent actionEvent) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setTitle("Confirmar pedido");
