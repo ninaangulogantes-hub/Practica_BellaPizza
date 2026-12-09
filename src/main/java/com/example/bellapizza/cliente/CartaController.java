@@ -1,7 +1,6 @@
 package com.example.bellapizza.cliente;
 
-import com.example.bellapizza.BD.ClienteDAO;
-import com.example.bellapizza.entities.Cliente;
+import com.example.bellapizza.BD.UsuarioDAO;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -40,7 +39,7 @@ public class CartaController {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Error al cargar la carta");
         try {
-            ArrayList<String> carta = ClienteDAO.obtenerCarta();
+            ArrayList<String> carta = UsuarioDAO.obtenerCarta();
 
             if (!carta.isEmpty()) {
                 labelQueso.setText(carta.get(0));
@@ -81,7 +80,7 @@ public class CartaController {
 
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
             String pizza = "4 quesos";
-            ClienteDAO.realizarPedido(pizza);
+            UsuarioDAO.realizarPedido(pizza);
         }
 
     }
@@ -113,7 +112,7 @@ public class CartaController {
 
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
             String pizza = "atun";
-            ClienteDAO.realizarPedido(pizza);
+            UsuarioDAO.realizarPedido(pizza);
         }
     }
 
@@ -141,7 +140,7 @@ public class CartaController {
 
         if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
             String pizza = "pepperoni";
-            ClienteDAO.realizarPedido(pizza);
+            UsuarioDAO.realizarPedido(pizza);
         }
     }
 }

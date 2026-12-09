@@ -1,8 +1,7 @@
 package com.example.bellapizza;
 
-import com.example.bellapizza.BD.ClienteDAO;
-import com.example.bellapizza.BD.ConexionBD;
-import com.example.bellapizza.entities.Cliente;
+import com.example.bellapizza.BD.UsuarioDAO;
+import com.example.bellapizza.entities.Usuario;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -42,14 +41,17 @@ public class RegistroController {
             alert.showAndWait();
             return;
         }
-        Cliente c = new Cliente(txtNombre.getText(), txtUsuario.getText(), txtCorreo.getText(), txtConfirmar.getText());
-        if (ClienteDAO.actualizarCliente(c)) {
+
+        Usuario u = new Usuario(txtNombre.getText(), txtUsuario.getText(), txtCorreo.getText(), txtConfirmar.getText(),"cliente",true);
+
+        if (UsuarioDAO.actualizarCliente(u)) {
             labelStatus.setText("¡Cliente registrado con éxito!");
         } else {
             alert.setContentText("Error al registrar el cliente. Inténtelo de nuevo.");
             alert.showAndWait();
             return;
         }
+
     }
 
     public void atras(ActionEvent actionEvent) throws IOException {

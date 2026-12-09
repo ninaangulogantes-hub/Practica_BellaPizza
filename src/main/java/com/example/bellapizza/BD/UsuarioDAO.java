@@ -1,17 +1,16 @@
 package com.example.bellapizza.BD;
 
-import com.example.bellapizza.entities.Cliente;
+import com.example.bellapizza.entities.Usuario;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
-import java.util.List;
 
-public class ClienteDAO {
-//  Funcion que anade a la BD un cliente
-    public static boolean actualizarCliente(Cliente c) throws SQLException {
+public class UsuarioDAO {
+    //  Funcion que anade a la BD un cliente
+    public static boolean actualizarCliente(Usuario c) throws SQLException {
 
         String sql = "insert into usuarios (nombre, usuario, email, password,tipo,activo) values (?,?,?,?,?,?)";
 
@@ -21,8 +20,8 @@ public class ClienteDAO {
 
         ps.setString(1, c.getNombre());
         ps.setString(2, c.getUsuario());
-        ps.setString(3, c.getCorreo());
-        ps.setString(4, c.getContrasena());
+        ps.setString(3, c.getEmail());
+        ps.setString(4, c.getPassword());
         ps.setString(5, "cliente");
         ps.setBoolean(6, true);
 
@@ -32,7 +31,8 @@ public class ClienteDAO {
 
         return res > 0;
     }
-//  Funcion que inicia sesion
+
+    //  Funcion que inicia sesion
     public static boolean iniciarSesion(String nombre, String contrasena) throws SQLException {
         String sql = "select * from usuarios where  usuario = ? and password = ?";
 
@@ -48,7 +48,8 @@ public class ClienteDAO {
         }
         return false;
     }
-//  Funcion que rellena la carta.
+
+    //  Funcion que rellena la carta.
     public static ArrayList<String> obtenerCarta() throws SQLException {
         String sql = "SELECT nombre, precio FROM pizzas";
         ArrayList<String> carta = new ArrayList<>();
@@ -73,5 +74,19 @@ public class ClienteDAO {
     public static void realizarPedido(String pizza) {
 
         String sql = "Select * from pedidos where ";
+    }
+
+    public static boolean comprobarTipo(String nombre, String contrasena) throws SQLException {
+        String sql = "Select tipo from usuarios where tipo = ?";
+        try (Connection con = ConexionBD.abrirConexion();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            if (rs.next()) {
+                rs.getString("propietario");
+                return true;
+            } else {
+                return false;
+            }
+        }
     }
 }

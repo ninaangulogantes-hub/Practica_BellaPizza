@@ -1,16 +1,13 @@
 package com.example.bellapizza;
 
-import com.example.bellapizza.BD.ClienteDAO;
-import com.example.bellapizza.cliente.DrawerController;
-import com.example.bellapizza.entities.Cliente;
+import com.example.bellapizza.BD.UsuarioDAO;
+import com.example.bellapizza.entities.Usuario;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
@@ -48,13 +45,22 @@ public class InicioController {
 
         String nombre = txtUsuario.getText(), contrasena = txtContrasena.getText();
 
-        if (ClienteDAO.iniciarSesion(nombre, contrasena)) {
+        if (UsuarioDAO.iniciarSesion(nombre, contrasena)) {
+            if (UsuarioDAO.comprobarTipo(nombre, contrasena)) {
+                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/example/bellapizza/propietario/drawer.fxml"));
+                Scene scene = new Scene(fxmlLoader.load(), 600, 400);
 
+                Stage stage = (Stage) ((Node) (actionEvent.getSource())).getScene().getWindow();
+
+                stage.setTitle("Registro");
+                stage.setScene(scene);
+                stage.show();
+            }
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/example/bellapizza/cliente/drawer.fxml"));
             Scene scene = new Scene(fxmlLoader.load(), 600, 400);
 
             Stage stage = (Stage) ((Node) (actionEvent.getSource())).getScene().getWindow();
-            
+
             stage.setTitle("Registro");
             stage.setScene(scene);
             stage.show();
