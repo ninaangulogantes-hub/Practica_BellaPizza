@@ -22,7 +22,7 @@ public class DrawerController {
 
     @FXML
     public void initialize() {
-        cargarVista("/com/example/bellapizza/cliente/inicio.fxml");
+        cargarVista("/com/example/bellapizza/propietario/bienvenida.fxml");
     }
     @FXML
     private void cargarVista(String ruta) {
@@ -40,19 +40,11 @@ public class DrawerController {
     }
 
     public void abrirInicio(ActionEvent actionEvent) {
-        cargarVista("/com/example/bellapizza/cliente/inicio.fxml");
-    }
-
-    public void abrirCarta(ActionEvent actionEvent) {
-        cargarVista("/com/example/bellapizza/cliente/carta.fxml");
+        cargarVista("/com/example/bellapizza/propietario/bienvenida.fxml");
     }
 
     public void abrirPedidos(ActionEvent actionEvent) {
-        cargarVista("/com/example/bellapizza/cliente/pedidos.fxml");
-    }
-
-    public void abrirPerfil(ActionEvent actionEvent) {
-        cargarVista("/com/example/bellapizza/cliente/perfil.fxml");
+        cargarVista("/com/example/bellapizza/propietario/pedidos.fxml");
     }
 
     public void cerrarSesion(ActionEvent actionEvent) throws IOException {
@@ -66,9 +58,12 @@ public class DrawerController {
         stage.show();
     }
 
-
-    public void enviarDatos(String text) {
-
+    public void mostrarPizzas(ActionEvent actionEvent) {
     }
 
+    public void mostrarClientes(ActionEvent actionEvent) {
+    }
+
+    public void mostrarTop(ActionEvent actionEvent) {
+    }
 }

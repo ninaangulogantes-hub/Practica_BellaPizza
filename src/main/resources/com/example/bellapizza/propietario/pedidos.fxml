@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane mouseTransparent="true" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.propietario.PedidosController">
+<AnchorPane mouseTransparent="true" prefHeight="405.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.propietario.PedidosController">
    <children>
       <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="83.0" layoutY="51.0" pickOnBounds="true" preserveRatio="true">
          <image>

@@ -48,3 +48,5 @@ select * from pizzas;
 insert into pizzas values (1,"Cuatro quesos","Deliciosa pizza 4 quesos -Gorgonzola, Mozzarela, Parmesano, Roquefort-",12.90,"src/main/resources/com/example/bellapizza/images/cliente/carta/4quesos.png",true);
 insert into pizzas values (2,"Atún","Deliciosa pizza de atún -Atún, Tomate fresco, Parmesano, Aceitunas negras-",13.90,"src/main/resources/com/example/bellapizza/images/cliente/carta/atun.png",true);
 insert into pizzas values (3,"Pepperoni","Deliciosa pizza pepperoni -Pepperoni, Mozzarela, Chili, Masa fresca-",14.90,"src/main/resources/com/example/bellapizza/images/cliente/carta/pepperoni.png",true);
+
+insert into usuarios values (7,"Alvaro","atc","atc@bellapizza.com","atc","propietario",true);

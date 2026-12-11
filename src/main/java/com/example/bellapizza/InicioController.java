@@ -52,18 +52,19 @@ public class InicioController {
 
                 Stage stage = (Stage) ((Node) (actionEvent.getSource())).getScene().getWindow();
 
-                stage.setTitle("Registro");
+                stage.setTitle("Inicio");
+                stage.setScene(scene);
+                stage.show();
+            } else {
+                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/example/bellapizza/cliente/drawer.fxml"));
+                Scene scene = new Scene(fxmlLoader.load(), 600, 400);
+
+                Stage stage = (Stage) ((Node) (actionEvent.getSource())).getScene().getWindow();
+
+                stage.setTitle("Inicio");
                 stage.setScene(scene);
                 stage.show();
             }
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/example/bellapizza/cliente/drawer.fxml"));
-            Scene scene = new Scene(fxmlLoader.load(), 600, 400);
-
-            Stage stage = (Stage) ((Node) (actionEvent.getSource())).getScene().getWindow();
-
-            stage.setTitle("Registro");
-            stage.setScene(scene);
-            stage.show();
 
         } else {
             alert.setContentText("Los campos |Usuario| y |Contraseña| \n no coinciden. Vuelva a intentarlo.");

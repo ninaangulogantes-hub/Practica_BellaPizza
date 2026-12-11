@@ -75,16 +75,20 @@ public class UsuarioDAO {
 
         String sql = "Select * from pedidos where ";
     }
+//  Funcion que comprueba el tipo de usuario al acceder al Inicio.
+    public static boolean comprobarTipo(String usuario, String contrasena) throws SQLException {
+        String sql = "SELECT tipo FROM usuarios WHERE usuario = ? AND password = ? AND activo = TRUE";
 
-    public static boolean comprobarTipo(String nombre, String contrasena) throws SQLException {
-        String sql = "Select tipo from usuarios where tipo = ?";
         try (Connection con = ConexionBD.abrirConexion();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-            if (rs.next()) {
-                rs.getString("propietario");
-                return true;
-            } else {
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, usuario);
+            ps.setString(2, contrasena);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return "propietario".equalsIgnoreCase(rs.getString("tipo"));
+                }
                 return false;
             }
         }
