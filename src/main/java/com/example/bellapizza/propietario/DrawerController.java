@@ -7,6 +7,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
@@ -18,7 +19,7 @@ public class DrawerController {
     public ImageView top;
 
     @FXML
-    private StackPane contenedorContenido;
+    private AnchorPane contenedorContenido;
 
     @FXML
     public void initialize() {
@@ -59,11 +60,14 @@ public class DrawerController {
     }
 
     public void mostrarPizzas(ActionEvent actionEvent) {
+        cargarVista("/com/example/bellapizza/propietario/listado.fxml");
     }
 
     public void mostrarClientes(ActionEvent actionEvent) {
+        cargarVista("/com/example/bellapizza/propietario/gestion.fxml");
     }
 
     public void mostrarTop(ActionEvent actionEvent) {
+        cargarVista("/com/example/bellapizza/propietario/top.fxml");
     }
 }

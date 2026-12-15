@@ -5,12 +5,23 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
+import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 
 public class InicioController {
+
+    @FXML
+    public Label labelBienvenida;
+
+
+    @FXML
+    public void initialize() {
+        if (com.example.bellapizza.InicioController.usuarioLog != null) {
+            labelBienvenida.setText("¡Bienvenidx, " + com.example.bellapizza.InicioController.usuarioLog.getNombre() + "!");
+        }
+    }
 
     @FXML
     public void abrirCarta(ActionEvent actionEvent) throws IOException {

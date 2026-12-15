@@ -1,6 +1,7 @@
 package com.example.bellapizza.cliente;
 
 import com.example.bellapizza.BD.UsuarioDAO;
+import com.example.bellapizza.entities.Usuario;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -56,91 +57,61 @@ public class CartaController {
         }
     }
 
+    // Funcion que procesa la compra.
+    private void procesarCompra(String nombrePizza) {
+
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+
+        alert.setTitle("Confirmar pedido");
+        alert.setContentText("Se realizará el pedido de la pizza " + nombrePizza + ".");
+
+//      Circulo de confirmacion
+        Circle circulo = new Circle(24, Color.web("#28a745"));
+        SVGPath check = new SVGPath();
+        check.setContent("M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z");
+        check.setFill(Color.WHITE);
+        check.setScaleX(1.3);
+        check.setScaleY(1.3);
+        alert.setGraphic(new StackPane(circulo, check));
+
+//        Boton de seleccion
+        Optional<ButtonType> resultado = alert.showAndWait();
+
+//      Si presiona confirmar
+        if (resultado.get() == ButtonType.OK) {
+
+            String userActual = " ";
+
+            if (com.example.bellapizza.InicioController.usuarioLog != null) {
+                userActual = com.example.bellapizza.InicioController.usuarioLog.getUsuario();
+            } else {
+                userActual = this.usuario;
+            }
+            boolean estaBien = UsuarioDAO.realizarPedido(userActual, nombrePizza, 1);
+
+//          Alerta según tipo
+            Alert info = new Alert(estaBien ? Alert.AlertType.INFORMATION : Alert.AlertType.ERROR);
+
+            if (estaBien) {
+                info.setTitle("Pedido realizado");
+                info.setContentText("Tu pedido se ha registrado correctamente.");
+            } else {
+                info.setTitle("Error");
+                info.setContentText("No se ha podido registrar el pedido.");
+            }
+            info.showAndWait();
+        }
+    }
+
     public void comprarQueso(ActionEvent actionEvent) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Confirmar pedido");
-        alert.setHeaderText("¿Confirmas tu pedido?");
-        alert.setContentText("Se realizará el pedido de la pizza 4 queixos.");
-        // Crear el círculo verde
-        Circle circulo = new Circle(24, Color.web("#28a745"));
-
-//      Dibujar el check blanco dentro
-        SVGPath check = new SVGPath();
-        check.setContent("M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z");
-        check.setFill(Color.WHITE);
-        check.setScaleX(1.3);
-        check.setScaleY(1.3);
-
-// Juntarlos y asignarlos como icono de la alerta
-        StackPane iconoCheck = new StackPane(circulo, check);
-        alert.setGraphic(iconoCheck);
-
-        // Muestra la alerta y espera a que el usuario pulse un botón
-        Optional<ButtonType> resultado = alert.showAndWait();
-
-        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
-            String pizza = "4 quesos";
-            UsuarioDAO.realizarPedido(pizza);
-        }
-
+        procesarCompra(labelQueso.getText());
     }
-    public void enviarDatos(String text) {
-        this.usuario = text;
-        labelUsuario.setText(usuario);
-    }
+
     public void comprarAtun(ActionEvent actionEvent) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Confirmar pedido");
-        alert.setHeaderText("¿Confirmas tu pedido?");
-        alert.setContentText("Se realizará el pedido de la pizza de atún.");
-        // Crear el círculo verde
-        Circle circulo = new Circle(24, Color.web("#28a745"));
-
-// Dibujar el check blanco dentro
-        SVGPath check = new SVGPath();
-        check.setContent("M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z");
-        check.setFill(Color.WHITE);
-        check.setScaleX(1.3);
-        check.setScaleY(1.3);
-
-// Juntarlos y asignarlos como icono de la alerta
-        StackPane iconoCheck = new StackPane(circulo, check);
-        alert.setGraphic(iconoCheck);
-
-        // Muestra la alerta y espera a que el usuario pulse un botón
-        Optional<ButtonType> resultado = alert.showAndWait();
-
-        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
-            String pizza = "atun";
-            UsuarioDAO.realizarPedido(pizza);
-        }
+        procesarCompra(labelAtun.getText());
     }
 
     public void comprarPepperoni(ActionEvent actionEvent) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Confirmar pedido");
-        alert.setHeaderText("¿Confirmas tu pedido?");
-        alert.setContentText("Se realizará el pedido de la pizza pepperoni.");
-        // Crear el círculo verde
-        Circle circulo = new Circle(24, Color.web("#28a745"));
-
-// Dibujar el check blanco dentro
-        SVGPath check = new SVGPath();
-        check.setContent("M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z");
-        check.setFill(Color.WHITE);
-        check.setScaleX(1.3);
-        check.setScaleY(1.3);
-
-// Juntarlos y asignarlos como icono de la alerta
-        StackPane iconoCheck = new StackPane(circulo, check);
-        alert.setGraphic(iconoCheck);
-
-        // Muestra la alerta y espera a que el usuario pulse un botón
-        Optional<ButtonType> resultado = alert.showAndWait();
-
-        if (resultado.isPresent() && resultado.get() == ButtonType.OK) {
-            String pizza = "pepperoni";
-            UsuarioDAO.realizarPedido(pizza);
-        }
+        procesarCompra(labelPepperoni.getText());
     }
 }

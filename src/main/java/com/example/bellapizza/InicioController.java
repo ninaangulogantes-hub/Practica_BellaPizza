@@ -1,7 +1,9 @@
 package com.example.bellapizza;
 
 import com.example.bellapizza.BD.UsuarioDAO;
+import com.example.bellapizza.cliente.DrawerController;
 import com.example.bellapizza.entities.Usuario;
+import com.mysql.cj.result.UuidValueFactory;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -21,8 +23,9 @@ public class InicioController {
     @FXML
     private TextField txtContrasena;
 
-    public static String usuario;
+    public static Usuario usuarioLog;
 
+    //  Funcion que registra a los usuarios.
     @FXML
     public void registrarse(ActionEvent actionEvent) throws IOException {
 
@@ -37,7 +40,8 @@ public class InicioController {
 
     }
 
-
+    //  Metodo que gestiona la entrada al sistema
+    @FXML
     public void entrar(ActionEvent actionEvent) throws SQLException, IOException {
 
         Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -46,19 +50,21 @@ public class InicioController {
         String nombre = txtUsuario.getText(), contrasena = txtContrasena.getText();
 
         if (UsuarioDAO.iniciarSesion(nombre, contrasena)) {
+
+            usuarioLog = UsuarioDAO.recogerUsuario(nombre);
+
             if (UsuarioDAO.comprobarTipo(nombre, contrasena)) {
+
                 FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/example/bellapizza/propietario/drawer.fxml"));
                 Scene scene = new Scene(fxmlLoader.load(), 600, 400);
-
                 Stage stage = (Stage) ((Node) (actionEvent.getSource())).getScene().getWindow();
-
                 stage.setTitle("Inicio");
                 stage.setScene(scene);
                 stage.show();
+
             } else {
                 FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/example/bellapizza/cliente/drawer.fxml"));
                 Scene scene = new Scene(fxmlLoader.load(), 600, 400);
-
                 Stage stage = (Stage) ((Node) (actionEvent.getSource())).getScene().getWindow();
 
                 stage.setTitle("Inicio");
@@ -69,6 +75,7 @@ public class InicioController {
         } else {
             alert.setContentText("Los campos |Usuario| y |Contraseña| \n no coinciden. Vuelva a intentarlo.");
             alert.showAndWait();
+            txtContrasena.setText(" ");
             return;
         }
     }
