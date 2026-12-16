@@ -2,6 +2,7 @@ package com.example.bellapizza.BD;
 
 import com.example.bellapizza.InicioController;
 import com.example.bellapizza.entities.Pedidos;
+import com.example.bellapizza.entities.Pizza;
 import com.example.bellapizza.entities.Usuario;
 
 import java.sql.Connection;
@@ -77,7 +78,31 @@ public class UsuarioDAO {
 
         String sql = "Select * from pedidos where ";
     }
+    public static ArrayList<Pizza> rellenarGestion(){
 
+        ArrayList<Pizza> pizza = new ArrayList<>();
+
+        String sql = "SELECT nombre, precio, COUNT(*) AS cantidad FROM pizzas WHERE activa = true GROUP BY nombre, precio";
+
+        try(Connection con = ConexionBD.abrirConexion();
+            PreparedStatement ps = con.prepareStatement(sql)){
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Pizza pizza1 = new Pizza();
+                    pizza1.setNombre(rs.getString("nombre"));
+                    pizza1.setPrecio(Double.valueOf(rs.getDouble("precio")));
+                    pizza1.setStock(rs.getInt("cantidad"));
+                    pizza.add(pizza1);
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al obtener pedidos: " + e.getMessage());
+            e.printStackTrace();
+        }
+
+        return pizza;
+    }
     //  Funcion que comprueba el tipo de usuario al acceder al Inicio.
     public static boolean comprobarTipo(String usuario, String contrasena) throws SQLException {
         String sql = "SELECT tipo FROM usuarios WHERE usuario = ? AND password = ? AND activo = TRUE";
