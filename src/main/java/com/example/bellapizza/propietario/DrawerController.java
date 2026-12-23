@@ -60,11 +60,11 @@ public class DrawerController {
     }
 
     public void mostrarPizzas(ActionEvent actionEvent) {
-        cargarVista("/com/example/bellapizza/propietario/listado.fxml");
+        cargarVista("/com/example/bellapizza/propietario/gestion.fxml");
     }
 
     public void mostrarClientes(ActionEvent actionEvent) {
-        cargarVista("/com/example/bellapizza/propietario/gestion.fxml");
+        cargarVista("/com/example/bellapizza/propietario/listado.fxml");
     }
 
     public void mostrarTop(ActionEvent actionEvent) {

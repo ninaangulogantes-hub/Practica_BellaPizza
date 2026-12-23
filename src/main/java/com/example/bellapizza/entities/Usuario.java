@@ -9,11 +9,29 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 
 public class Usuario {
-//  Atributo
+    //  Atributos
+    private int id;
     private String nombre;
     private String usuario;
     private String email;
     private String password;
     private String tipo;
     private boolean activo;
+
+    // constructor para registro (sin id, lo asigna la BD)
+    public Usuario(String nombre, String usuario, String email, String password, String tipo, boolean activo) {
+        this.nombre = nombre;
+        this.usuario = usuario;
+        this.email = email;
+        this.password = password;
+        this.tipo = tipo;
+        this.activo = activo;
+    }
+
+    public Usuario(String nombre, String usuario, String email, boolean activo) {
+        this.nombre = nombre;
+        this.usuario = usuario;
+        this.email = email;
+        this.activo = activo;
+    }
 }

@@ -10,10 +10,12 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.List;
 
 import static com.example.bellapizza.InicioController.usuarioLog;
 
 public class UsuarioDAO {
+
     //  Funcion que anade a la BD un cliente
     public static boolean actualizarCliente(Usuario c) throws SQLException {
 
@@ -124,7 +126,9 @@ public class UsuarioDAO {
 
     //  Funcion que devuelve el objeto Usuario para determinar quien entra en el programa.
     public static Usuario recogerUsuario(String usuario) {
-        String sql = "SELECT nombre, usuario, email,password,tipo FROM usuarios WHERE usuario = ?";
+
+        String sql = "SELECT id, nombre, usuario, email, password, tipo FROM usuarios WHERE usuario = ?";
+
         Usuario u = new Usuario();
 
         try (Connection con = ConexionBD.abrirConexion();
@@ -135,6 +139,7 @@ public class UsuarioDAO {
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     u = new Usuario();
+                    u.setId(rs.getInt("id"));
                     u.setNombre(rs.getString("nombre"));
                     u.setUsuario(rs.getString("usuario"));
                     u.setEmail(rs.getString("email"));
@@ -144,13 +149,14 @@ public class UsuarioDAO {
             }
 
         } catch (SQLException e) {
-            System.out.println("Error al recoger el usuario: "+ e.getMessage());
+            System.out.println("Error al recoger el usuario: " + e.getMessage());
             e.printStackTrace();
         }
 
         return u;
     }
-//    Funcion que realiza un pedido
+
+    //    Funcion que realiza un pedido
     public static boolean realizarPedido(String nombreUsuario, String nombrePizza, int cantidad) {
         String sqlPizza = "SELECT id, precio FROM pizzas WHERE nombre = ? AND activa = TRUE";
         String sqlUsuario = "SELECT id FROM usuarios WHERE usuario = ? AND activo = TRUE";
@@ -204,20 +210,21 @@ public class UsuarioDAO {
         }
     }
 
-    public static ArrayList<Pedidos> obtenerPedidosCliente(String userActual) {
+    // Funcion que devuelve los pedidos de un cliente en concreto.
+    public static ArrayList<Pedidos> obtenerPedidosCliente(int idUsuario) {
+
         ArrayList<Pedidos> lista = new ArrayList<>();
 
         String sql = "SELECT p.fecha, pz.nombre AS pizza, p.importe AS precio, p.estado " +
                 "FROM pedidos p " +
                 "INNER JOIN pizzas pz ON p.id_pizza = pz.id " +
-                "INNER JOIN usuarios u ON p.id_usuario = u.id " +
-                "WHERE u.usuario = ? " +
+                "WHERE p.id_usuario = ? " +
                 "ORDER BY p.fecha DESC";
 
         try (Connection con = ConexionBD.abrirConexion();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
-            ps.setString(1, String.valueOf(InicioController.usuarioLog));
+            ps.setInt(1, idUsuario);
 
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
@@ -235,5 +242,88 @@ public class UsuarioDAO {
         }
 
         return lista;
+    }
+
+    //  Funcion que actualiza los datos de bienvenida del propietario.
+    public static int[] actualizarInicioPropietario() {
+
+        int datos[] = new int[4];
+
+        String sql = "select\n" +
+                "    (select count(*) from pizzas where activa = true) as totalPizzas,\n" +
+                "    (select count(*) from usuarios where tipo = 'cliente' and activo = true) as totalClientes,\n" +
+                "    (select count(*) from pedidos) as totalPedidos,\n" +
+                "    (select coalesce(sum(importe), 0) from pedidos) as dineroDisponible\n";
+
+        try (Connection con = ConexionBD.abrirConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    datos[0] = rs.getInt("totalPizzas");
+                    datos[1] = rs.getInt("totalClientes");
+                    datos[2] = rs.getInt("totalPedidos");
+                    datos[3] = (int) rs.getDouble("dineroDisponible");
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al obtener los datos: " + e.getMessage());
+            e.printStackTrace();
+        }
+        return datos;
+    }
+
+    //  Metodo que busca por clientes y devuelve un arraylist.
+    public static List<Usuario> buscarClientes(String texto) {
+
+        List<Usuario> lista = new ArrayList<>();
+
+        String sql = "SELECT id, nombre, usuario, email, activo FROM usuarios WHERE tipo = 'cliente' AND (nombre LIKE ? OR usuario LIKE ? OR email LIKE ?) AND activo = true ORDER BY nombre";
+// AQUIIII
+//        try (Connection con = ConexionBD.abrirConexion();
+//             PreparedStatement ps = con.prepareStatement(sql)) {
+//
+////          Si no escribe nada devuelve todos los clientes si no solo los que coincidan con el texto.
+//            String busqueda = "%" + (texto == null ? "" : texto.trim()) + "%";
+////
+//            ps.setString(1, busqueda);
+//            ps.setString(2, busqueda);
+//            ps.setString(3, busqueda);
+
+//            try (ResultSet rs = ps.executeQuery()) {
+//                while (rs.next()) {
+//                    lista.add(new Usuario(
+//                            rs.getInt("id"),
+//                            rs.getString("nombre"),
+//                            rs.getString("usuario"),
+//                            rs.getString("email"),
+//                            rs.getBoolean("activo")
+//                    ));
+//                }
+//            }
+//        } catch (SQLException e) {
+//            System.out.println("Error al buscar clientes: " + e.getMessage());
+//            e.printStackTrace();
+//        }
+
+        return lista;
+    }
+
+    //  Metodo que actualiza el estado de un cliente.
+    public static boolean darDeBajaCliente(int id) {
+
+        String sql = "UPDATE usuarios SET activo = FALSE WHERE id = ? AND tipo = 'cliente'";
+
+        try (Connection con = ConexionBD.abrirConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, id);
+            System.out.println("cliente con id "+id+" borrado");
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            System.out.println("Error al dar de baja al cliente" + e.getMessage());
+            return false;
+        }
     }
 }

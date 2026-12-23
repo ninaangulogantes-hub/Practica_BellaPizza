@@ -39,6 +39,7 @@ public class CartaController {
 
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle("Error al cargar la carta");
+
         try {
             ArrayList<String> carta = UsuarioDAO.obtenerCarta();
 

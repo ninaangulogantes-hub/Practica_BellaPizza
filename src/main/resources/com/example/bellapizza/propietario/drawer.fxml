@@ -9,9 +9,12 @@
    <children>
       <BorderPane prefHeight="407.0" prefWidth="600.0">
          <left>
-            <VBox prefHeight="407.0" prefWidth="129.0" BorderPane.alignment="CENTER">
+            <VBox prefHeight="400.0" prefWidth="129.0" BorderPane.alignment="CENTER">
                <children>
-                  <ImageView fitHeight="86.0" fitWidth="131.0" pickOnBounds="true" preserveRatio="true" />
+                  <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true" translateX="35.0">
+                     <image>
+                        <Image url="@../images/propietario/drawer/iconoPizza.png" />
+                     </image></ImageView>
                   <Button mnemonicParsing="false" onAction="#abrirInicio" prefHeight="40.0" prefWidth="134.0" text="Inicio">
                      <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" translateX="-23.0">
@@ -20,7 +23,7 @@
                            </image></ImageView>
                      </graphic>
                      <VBox.margin>
-                        <Insets bottom="10.0" left="5.0" right="5.0" top="10.0" />
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </VBox.margin>
                   </Button>
                   <Button mnemonicParsing="false" onAction="#mostrarPizzas" prefHeight="43.0" prefWidth="137.0" text="Pizzas">
@@ -31,7 +34,7 @@
                            </image></ImageView>
                      </graphic>
                      <VBox.margin>
-                        <Insets bottom="10.0" left="5.0" right="5.0" top="10.0" />
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </VBox.margin></Button>
                   <Button mnemonicParsing="false" onAction="#mostrarClientes" prefHeight="42.0" prefWidth="138.0" text="Clientes">
                      <graphic>
@@ -41,7 +44,7 @@
                            </image></ImageView>
                      </graphic>
                      <VBox.margin>
-                        <Insets bottom="10.0" left="5.0" right="5.0" top="10.0" />
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </VBox.margin>
                   </Button>
                   <Button mnemonicParsing="false" onAction="#mostrarTop" prefHeight="38.0" prefWidth="142.0" text="Top Clientes">
@@ -52,7 +55,7 @@
                            </image></ImageView>
                      </graphic>
                      <VBox.margin>
-                        <Insets bottom="10.0" left="5.0" right="5.0" top="10.0" />
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </VBox.margin>
                   </Button>
                   <Button mnemonicParsing="false" onAction="#abrirPedidos" prefHeight="41.0" prefWidth="133.0" text="Pedidos">
@@ -63,7 +66,7 @@
                            </image></ImageView>
                      </graphic>
                      <VBox.margin>
-                        <Insets bottom="10.0" left="5.0" right="5.0" top="10.0" />
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </VBox.margin>
                   </Button>
                   <Button mnemonicParsing="false" onAction="#cerrarSesion" prefHeight="38.0" prefWidth="139.0" text="Cerrar sesión">
@@ -74,14 +77,14 @@
                            </image></ImageView>
                      </graphic>
                      <VBox.margin>
-                        <Insets bottom="10.0" left="5.0" right="5.0" top="10.0" />
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </VBox.margin>
                   </Button>
                </children>
             </VBox>
          </left>
          <center>
-            <AnchorPane fx:id="contenedorContenido" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+            <AnchorPane fx:id="contenedorContenido" prefHeight="400.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
          </center></BorderPane>
    </children>
 </AnchorPane>

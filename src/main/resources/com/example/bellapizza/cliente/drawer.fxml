@@ -10,7 +10,7 @@
    <children>
       <BorderPane prefHeight="407.0" prefWidth="600.0">
          <left>
-            <VBox prefHeight="441.0" prefWidth="137.0" BorderPane.alignment="CENTER">
+            <VBox prefHeight="401.0" prefWidth="138.0" BorderPane.alignment="CENTER">
                <children>
                   <ImageView fitHeight="86.0" fitWidth="104.0" layoutX="20.0" pickOnBounds="true" preserveRatio="true" translateX="15.0">
                      <image>
@@ -104,7 +104,7 @@
             </VBox>
          </left>
          <center>
-            <StackPane fx:id="contenedorContenido" prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+            <StackPane fx:id="contenedorContenido" prefHeight="358.0" prefWidth="462.0" BorderPane.alignment="CENTER" />
          </center></BorderPane>
    </children>
 </AnchorPane>
