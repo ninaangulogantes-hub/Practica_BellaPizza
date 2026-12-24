@@ -279,32 +279,32 @@ public class UsuarioDAO {
         List<Usuario> lista = new ArrayList<>();
 
         String sql = "SELECT id, nombre, usuario, email, activo FROM usuarios WHERE tipo = 'cliente' AND (nombre LIKE ? OR usuario LIKE ? OR email LIKE ?) AND activo = true ORDER BY nombre";
-// AQUIIII
-//        try (Connection con = ConexionBD.abrirConexion();
-//             PreparedStatement ps = con.prepareStatement(sql)) {
-//
-////          Si no escribe nada devuelve todos los clientes si no solo los que coincidan con el texto.
-//            String busqueda = "%" + (texto == null ? "" : texto.trim()) + "%";
-////
-//            ps.setString(1, busqueda);
-//            ps.setString(2, busqueda);
-//            ps.setString(3, busqueda);
 
-//            try (ResultSet rs = ps.executeQuery()) {
-//                while (rs.next()) {
-//                    lista.add(new Usuario(
-//                            rs.getInt("id"),
-//                            rs.getString("nombre"),
-//                            rs.getString("usuario"),
-//                            rs.getString("email"),
-//                            rs.getBoolean("activo")
-//                    ));
-//                }
-//            }
-//        } catch (SQLException e) {
-//            System.out.println("Error al buscar clientes: " + e.getMessage());
-//            e.printStackTrace();
-//        }
+        try (Connection con = ConexionBD.abrirConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+//          Si no escribe nada devuelve todos los clientes si no solo los que coincidan con el texto.
+            String busqueda = "%" + (texto == null ? "" : texto.trim()) + "%";
+//
+            ps.setString(1, busqueda);
+            ps.setString(2, busqueda);
+            ps.setString(3, busqueda);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(new Usuario(
+                            rs.getInt("id"),
+                            rs.getString("nombre"),
+                            rs.getString("usuario"),
+                            rs.getString("email"),
+                            rs.getBoolean("activo")
+                    ));
+                }
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al buscar clientes: " + e.getMessage());
+            e.printStackTrace();
+        }
 
         return lista;
     }
@@ -325,5 +325,35 @@ public class UsuarioDAO {
             System.out.println("Error al dar de baja al cliente" + e.getMessage());
             return false;
         }
+    }
+
+    public static ArrayList<String[]> crearTop() {
+        ArrayList<String[]> ranking = new ArrayList<>();
+
+        String sql = "SELECT u.nombre, COUNT(*) AS totalPedidos " +
+                "FROM pedidos p " +
+                "INNER JOIN usuarios u ON p.id_usuario = u.id " +
+                "GROUP BY u.id, u.nombre " +
+                "ORDER BY totalPedidos DESC, u.nombre ASC " +
+                "LIMIT 5";
+
+        try (Connection con = ConexionBD.abrirConexion();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            int posicion = 1;
+            while (rs.next()) {
+                ranking.add(new String[]{
+                        String.valueOf(posicion++),
+                        rs.getString("nombre"),
+                        String.valueOf(rs.getInt("totalPedidos"))
+                });
+            }
+        } catch (SQLException e) {
+            System.out.println("Error al obtener el top 5 de clientes: " + e.getMessage());
+            e.printStackTrace();
+        }
+
+        return ranking;
     }
 }

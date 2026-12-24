@@ -3,16 +3,25 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
 <AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.propietario.TopController">
    <children>
-      <ImageView fitHeight="43.0" fitWidth="56.0" layoutX="68.0" layoutY="29.0" pickOnBounds="true" preserveRatio="true" />
-      <Label layoutX="134.0" layoutY="42.0" text="Clientes que compran" />
-      <TableView layoutX="68.0" layoutY="100.0" prefHeight="235.0" prefWidth="467.0">
+      <ImageView fitHeight="43.0" fitWidth="56.0" layoutX="68.0" layoutY="29.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/propietario/drawer/iconoTop.png" />
+         </image></ImageView>
+      <Label layoutX="134.0" layoutY="42.0" text="Clientes que compran">
+         <font>
+            <Font name="Inter Regular" size="12.0" />
+         </font></Label>
+      <TableView fx:id="tvTop" layoutX="68.0" layoutY="100.0" prefHeight="235.0" prefWidth="467.0">
         <columns>
-          <TableColumn prefWidth="226.3333282470703" text="Cliente" />
-          <TableColumn prefWidth="240.33334350585938" text="Nº de pedidos" />
+            <TableColumn fx:id="colPosicion" prefWidth="58.20001220703125" text="Posición" />
+          <TableColumn fx:id="colCliente" prefWidth="101.80001831054688" text="Cliente" />
+          <TableColumn fx:id="colPedidos" prefWidth="537.3999481201172" text="Nº de pedidos" />
         </columns>
       </TableView>
+      <Button fx:id="volver" mnemonicParsing="false" onAction="#volver" text="Volver" />
    </children>
 </AnchorPane>

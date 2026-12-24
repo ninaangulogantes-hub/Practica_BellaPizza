@@ -28,10 +28,14 @@ public class Usuario {
         this.activo = activo;
     }
 
-    public Usuario(String nombre, String usuario, String email, boolean activo) {
+// Constructor para dar de baja con ID.
+    public Usuario(int id, String nombre, String usuario, String email, boolean activo) {
+        this.id = id;
         this.nombre = nombre;
         this.usuario = usuario;
         this.email = email;
         this.activo = activo;
     }
+
+
 }
