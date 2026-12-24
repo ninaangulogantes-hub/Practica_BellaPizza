@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Pizza {
+    private int id;
     private String nombre;
     private String descripcion;
     private double precio;

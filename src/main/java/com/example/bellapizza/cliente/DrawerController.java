@@ -65,7 +65,7 @@ public class DrawerController {
         FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/example/bellapizza/inicio.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 600, 400);
         Stage stage = (Stage) ((Node) (actionEvent.getSource())).getScene().getWindow();
-        stage.setTitle("Registro");
+        stage.setTitle("Inicio");
         stage.setScene(scene);
         stage.show();
 

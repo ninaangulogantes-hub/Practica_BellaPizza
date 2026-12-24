@@ -1,18 +1,14 @@
 package com.example.bellapizza.BD;
 
-import com.example.bellapizza.InicioController;
 import com.example.bellapizza.entities.Pedidos;
 import com.example.bellapizza.entities.Pizza;
 import com.example.bellapizza.entities.Usuario;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-
-import static com.example.bellapizza.InicioController.usuarioLog;
 
 public class UsuarioDAO {
 
@@ -75,36 +71,75 @@ public class UsuarioDAO {
         return carta;
     }
 
-    //Funcion que hace los pedidos INCOMPLETA
-    public static void realizarPedido(String pizza) {
+//  Funcion que realiza el pedido.
+    public static boolean realizarPedido(int idUsuario, int idPizza, int cantidad, double precioUnitario) {
+        String sql = "INSERT INTO pedidos (id_usuario, id_pizza, fecha, cantidad, precio, importe, estado) " +
+                "VALUES (?, ?, NOW(), ?, ?, ?, 'Pendiente')";
 
-        String sql = "Select * from pedidos where ";
+        double importe = cantidad * precioUnitario;
+
+        try (Connection con = ConexionBD.abrirConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, idUsuario);
+            ps.setInt(2, idPizza);
+            ps.setInt(3, cantidad);
+            ps.setDouble(4, precioUnitario);
+            ps.setDouble(5, importe);
+
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            System.out.println("Error al realizar el pedido: " + e.getMessage());
+            return false;
+        }
     }
-    public static ArrayList<Pizza> rellenarGestion(){
 
-        ArrayList<Pizza> pizza = new ArrayList<>();
+//  Metodo que permite al propietario gestionar las pizzas.
+    public static ArrayList<Pizza> rellenarGestion() {
 
-        String sql = "SELECT nombre, precio, COUNT(*) AS cantidad FROM pizzas WHERE activa = true GROUP BY nombre, precio";
+        ArrayList<Pizza> pizzas = new ArrayList<>();
 
-        try(Connection con = ConexionBD.abrirConexion();
-            PreparedStatement ps = con.prepareStatement(sql)){
+        String sql = "SELECT id, nombre, descripcion, precio, imagen, activa " +
+                "FROM pizzas WHERE activa = TRUE ORDER BY nombre";
 
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    Pizza pizza1 = new Pizza();
-                    pizza1.setNombre(rs.getString("nombre"));
-                    pizza1.setPrecio(Double.valueOf(rs.getDouble("precio")));
-                    pizza1.setStock(rs.getInt("cantidad"));
-                    pizza.add(pizza1);
-                }
+        try (Connection con = ConexionBD.abrirConexion();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                Pizza pizza = new Pizza();
+                pizza.setId(rs.getInt("id"));
+                pizza.setNombre(rs.getString("nombre"));
+                pizza.setDescripcion(rs.getString("descripcion"));
+                pizza.setPrecio(rs.getDouble("precio"));
+                pizza.setImagen(rs.getString("imagen"));
+                pizza.setActiva(rs.getBoolean("activa"));
+                pizzas.add(pizza);
             }
         } catch (SQLException e) {
-            System.out.println("Error al obtener pedidos: " + e.getMessage());
-            e.printStackTrace();
+            System.out.println("Error al obtener pizzas: " + e.getMessage());
         }
 
-        return pizza;
+        return pizzas;
     }
+
+//  Funcion que da de baja una pizza
+    public static boolean darDeBajaPizza(int idPizza) {
+        String sql = "UPDATE pizzas SET activa = FALSE WHERE id = ?";
+
+        try (Connection con = ConexionBD.abrirConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, idPizza);
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            System.out.println("Error al dar de baja la pizza: " + e.getMessage());
+            return false;
+        }
+    }
+
     //  Funcion que comprueba el tipo de usuario al acceder al Inicio.
     public static boolean comprobarTipo(String usuario, String contrasena) throws SQLException {
         String sql = "SELECT tipo FROM usuarios WHERE usuario = ? AND password = ? AND activo = TRUE";
@@ -327,6 +362,7 @@ public class UsuarioDAO {
         }
     }
 
+// Metodo que hace top 5 clientes segun numero de pedidos.
     public static ArrayList<String[]> crearTop() {
         ArrayList<String[]> ranking = new ArrayList<>();
 
@@ -355,5 +391,46 @@ public class UsuarioDAO {
         }
 
         return ranking;
+    }
+
+    public static boolean insertarPizza(Pizza pizza) {
+        String sql = "INSERT INTO pizzas (nombre, descripcion, precio, imagen, activa) " +
+                "VALUES (?, ?, ?, ?, TRUE)";
+
+        try (Connection con = ConexionBD.abrirConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, pizza.getNombre());
+            ps.setString(2, pizza.getDescripcion());
+            ps.setDouble(3, pizza.getPrecio());
+            ps.setString(4, pizza.getImagen());
+
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.out.println("Error al insertar la pizza: " + e.getMessage());
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public static boolean actualizarPizza(Pizza pizza) {
+        String sql = "UPDATE pizzas SET nombre = ?, descripcion = ?, precio = ?, imagen = ? " +
+                "WHERE id = ?";
+
+        try (Connection con = ConexionBD.abrirConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, pizza.getNombre());
+            ps.setString(2, pizza.getDescripcion());
+            ps.setDouble(3, pizza.getPrecio());
+            ps.setString(4, pizza.getImagen());
+            ps.setInt(5, pizza.getId());
+
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.out.println("Error al actualizar la pizza: " + e.getMessage());
+            e.printStackTrace();
+            return false;
+        }
     }
 }
