@@ -5,17 +5,17 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.propietario.GestionController">
+<AnchorPane prefHeight="400.0" prefWidth="460.0" stylesheets="@../../../../styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.propietario.GestionController">
    <children>
-      <ImageView fitHeight="50.0" fitWidth="54.0" layoutX="75.0" layoutY="28.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="50.0" fitWidth="54.0" layoutX="29.0" layoutY="30.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/propietario/gestion/iconoPizza(.png" />
          </image></ImageView>
-      <Label layoutX="138.0" layoutY="40.0" text="Gestión de pizzas">
+      <Label layoutX="87.0" layoutY="40.0" prefHeight="30.0" prefWidth="357.0" styleClass="cabeceras" text="Gestión de pizzas">
          <font>
             <Font name="Inter Regular" size="18.0" />
          </font></Label>
-      <Button layoutX="435.0" layoutY="36.0" mnemonicParsing="false" onAction="#anadirPizza" text="Nueva pizza">
+      <Button layoutX="317.0" layoutY="30.0" mnemonicParsing="false" onAction="#anadirPizza" prefHeight="31.0" prefWidth="127.0" text="Nueva pizza">
          <graphic>
             <ImageView fitHeight="26.0" fitWidth="23.0" pickOnBounds="true" preserveRatio="true">
                <image>
@@ -23,12 +23,12 @@
                </image></ImageView>
          </graphic>
       </Button>
-      <TableView fx:id="tvPizzas" layoutX="77.0" layoutY="100.0" prefHeight="268.0" prefWidth="465.0">
+      <TableView fx:id="tvPizzas" layoutX="29.0" layoutY="100.0" prefHeight="268.0" prefWidth="411.0">
         <columns>
-          <TableColumn fx:id="colNombre" prefWidth="82.6666488647461" text="Nombre" />
-          <TableColumn fx:id="colPrecio" prefWidth="74.0" text="Precio" />
-            <TableColumn fx:id="colStock" prefWidth="62.33335876464844" text="Stock" />
-            <TableColumn fx:id="colAcciones" prefWidth="247.66665649414062" text="Acciones" />
+          <TableColumn fx:id="colNombre" prefWidth="119.39999389648438" text="Nombre" />
+          <TableColumn fx:id="colPrecio" prefWidth="76.19996643066406" text="Precio" />
+            <TableColumn fx:id="colStock" prefWidth="77.39994812011719" text="Stock" />
+            <TableColumn fx:id="colAcciones" prefWidth="199.4000244140625" text="Acciones" />
         </columns>
       </TableView>
    </children>

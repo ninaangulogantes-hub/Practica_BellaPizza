@@ -35,8 +35,8 @@ public class GestionController {
     @FXML
     public void initialize() {
         colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
-        colStock.setCellValueFactory(new PropertyValueFactory<>("stock"));
         colPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
+        colStock.setCellValueFactory(new PropertyValueFactory<>("stock"));
         configurarColumnaAcciones();
 
         if (InicioController.usuarioLog != null && !InicioController.usuarioLog.getUsuario().isEmpty()) {
@@ -46,12 +46,16 @@ public class GestionController {
 
     private void configurarColumnaAcciones() {
         colAcciones.setCellFactory(col -> new TableCell<>() {
-            private final Button btnEditar = new Button("Editar");
-            private final Button btnBaja = new Button("Baja");
+            private final Button btnEditar = crearBotonIcono("/com/example/bellapizza/images/propietario/gestion/editar.png", "Editar");
+            private final Button btnBaja = crearBotonIcono("/com/example/bellapizza/images/propietario/gestion/papelera.png", "Baja");
             private final HBox box = new HBox(6, btnEditar, btnBaja);
 
             {
                 box.setAlignment(Pos.CENTER);
+
+                btnEditar.getStyleClass().add("btn-accion-editar");
+                btnBaja.getStyleClass().add("btn-accion-eliminar");
+
                 btnEditar.setOnAction(e -> abrirEditarPizza(getTableView().getItems().get(getIndex())));
                 btnBaja.setOnAction(e -> {
                     Pizza pizza = getTableView().getItems().get(getIndex());
@@ -62,6 +66,22 @@ public class GestionController {
                         }
                     });
                 });
+            }
+
+            private Button crearBotonIcono(String rutaRecurso, String textoFallback) {
+                Button boton = new Button();
+                java.io.InputStream is = getClass().getResourceAsStream(rutaRecurso);
+                if (is != null) {
+                    javafx.scene.image.ImageView iv = new javafx.scene.image.ImageView(new javafx.scene.image.Image(is));
+                    iv.setFitWidth(16);
+                    iv.setFitHeight(16);
+                    iv.setPreserveRatio(true);
+                    boton.setGraphic(iv);
+                    boton.setContentDisplay(javafx.scene.control.ContentDisplay.GRAPHIC_ONLY);
+                } else {
+                    boton.setText(textoFallback);
+                }
+                return boton;
             }
 
             @Override
@@ -102,6 +122,7 @@ public class GestionController {
             e.printStackTrace();
         }
     }
+
     private void cargarPizzas() {
         ArrayList<Pizza> pizzas = UsuarioDAO.rellenarGestion();
         tvPizzas.setItems(FXCollections.observableArrayList(pizzas));

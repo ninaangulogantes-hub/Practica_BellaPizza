@@ -100,7 +100,7 @@ public class ModificarPizzaController {
 
     @FXML
     public void volver(ActionEvent event) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/example/bellapizza/propietario/gestion.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/example/bellapizza/propietario/drawer.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 600, 400);
         Stage stage = (Stage) ((Node) (event.getSource())).getScene().getWindow();
         stage.setTitle("Registro");

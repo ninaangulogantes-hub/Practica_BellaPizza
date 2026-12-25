@@ -1,0 +1,271 @@
+.root {
+    -fx-font-family: "Inter", "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #FAF5F0;
+    -fx-text-fill: #1F1A17;
+
+    -bp-primary: #8A070E;
+    -bp-primary-hover: #6E050A;
+    -bp-cream: #FAF5F0;
+    -bp-surface: #FFFFFF;
+    -bp-border: #E6DDD5;
+    -bp-muted: #5C524C;
+}
+
+/* Fuerza Inter en cualquier control y estado */
+.root *,
+.label,
+.text,
+.button,
+.text-field,
+.password-field,
+.text-area,
+.table-view,
+.table-column,
+.combo-box,
+.dialog-pane {
+    -fx-font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* Fondos base */
+.anchor-pane,
+.border-pane,
+.stack-pane {
+    -fx-background-color: #FAF5F0;
+}
+
+.cabeceras,
+.label.cabeceras {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6e0b0b;
+    -fx-padding: 0 0 8 0;
+    -fx-border-color: transparent transparent #6e0b0b transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+.border-pane > .left,
+.border-pane > .left > .vbox {
+    -fx-background-color: linear-gradient(to bottom, #8A070E, #6F040A);
+    -fx-padding: 16 8;
+}
+
+.border-pane > .left .button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #F9ECEC;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-alignment: CENTER_LEFT;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.border-pane > .left .button:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.14);
+    -fx-text-fill: #FFFFFF;
+}
+
+.border-pane > .left .button:focused,
+.border-pane > .left .button:armed {
+    -fx-background-color: rgba(255, 255, 255, 0.22);
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: 600;
+}
+
+/* Contenedor central del Drawer (contenedorContenido) */
+#contenedorContenido {
+    -fx-background-color: #FAF5F0;
+}
+
+/* Campos de texto (login, registro, perfil, anadirPizza) */
+.text-field,
+.password-field,
+.text-area {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-background-insets: 0;
+    -fx-border-color: #DDD3CA;
+    -fx-border-radius: 10;
+    -fx-border-width: 1.2;
+    -fx-border-insets: 0;
+    -fx-padding: 8 12;
+    -fx-text-fill: #1F1A17;
+    -fx-prompt-text-fill: #7C716A;
+    -fx-highlight-fill: rgba(138, 7, 14, 0.18);
+    -fx-highlight-text-fill: #1F1A17;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.text-field:focused,
+.password-field:focused,
+.text-area:focused {
+    -fx-border-color: #8A070E;
+    -fx-border-width: 1.5;
+    -fx-background-insets: 0;
+    -fx-border-insets: 0;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+    -fx-effect: null;
+}
+
+/* Botones generales (evita el gris por defecto de JavaFX) */
+.button {
+    -fx-background-color: #8A070E;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: 600;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #6E050A;
+}
+
+/* Botones secundarios por fx:id / texto habitual en tus FXML */
+#btnRegistrarse,
+.button[text="Registrarse"],
+.button[text="Volver al login"],
+.button[text="Volver"],
+.button[text="Volver al Inicio"] {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #8A070E;
+    -fx-border-color: #8A070E;
+    -fx-border-radius: 10;
+    -fx-border-width: 1.4;
+}
+
+#btnRegistrarse:hover,
+.button[text="Registrarse"]:hover,
+.button[text="Volver al login"]:hover,
+.button[text="Volver"]:hover,
+.button[text="Volver al Inicio"]:hover {
+    -fx-background-color: #FDF2F2;
+}
+
+/* Tarjetas de carta.fxml (asigna styleClass="tarjeta-pizza" en el VBox si quieres aplicar este estilo) */
+.tarjeta-pizza {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14;
+    -fx-border-color: #E6DDD5;
+    -fx-border-radius: 14;
+    -fx-border-width: 1;
+    -fx-padding: 12;
+    -fx-effect: dropshadow(gaussian, rgba(31, 26, 23, 0.06), 10, 0, 0, 2);
+}
+
+/* Etiquetas de precios y nombres en carta.fxml */
+#labelQueso, #labelAtun, #labelPepperoni {
+    -fx-font-weight: 600;
+    -fx-text-fill: #1A1412;
+}
+
+#precioQueso, #precioAtun, #precioPepperoni {
+    -fx-font-weight: 700;
+    -fx-text-fill: #8A070E;
+}
+
+/* KPIs de propietario/bienvenida.fxml */
+#nPizzas, #nClientes, #nPedidos, #nDinero {
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #1A1412;
+}
+
+#nPedidos {
+    -fx-text-fill: #8A070E;
+}
+
+/* Mensaje de estado en registro.fxml */
+#labelStatus {
+    -fx-font-weight: 600;
+}
+
+/* TableView (cliente/pedidos.fxml y tablas del propietario) */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12;
+    -fx-border-color: #E6DDD5;
+    -fx-border-radius: 12;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #F7F2ED;
+    -fx-background-radius: 12 12 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+    -fx-size: 40px;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #2A211D;
+    -fx-font-weight: 700;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: #1F1A17;
+    -fx-padding: 8 10;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #FBE9EA;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #8A070E;
+}
+
+/* DialogPane / Alerts */
+.dialog-pane {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 14;
+}
+.carta-tilepane {
+    -fx-hgap: 15px;
+    -fx-vgap: 15px;
+    -fx-padding: 15px;
+}
+
+.tarjeta-pizza {
+    -fx-pref-width: 195px;
+    -fx-min-height: 210px;
+    -fx-padding: 10px;
+    -fx-spacing: 6px;
+    -fx-alignment: center;
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 12px;
+    -fx-border-color: #E6DDD6;
+    -fx-border-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 8, 0, 0, 2);
+}
+
+.tarjeta-pizza .imagen-pizza {
+    -fx-fit-width: 155px;
+    -fx-fit-height: 90px;
+}
+
+.tarjeta-pizza .pizza-nombre {
+    -fx-text-fill: #1A1A1A;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+.tarjeta-pizza .pizza-desc {
+    -fx-text-fill: #333333;
+    -fx-font-size: 11px;
+    -fx-max-width: 175px;
+}
+
+.tarjeta-pizza .pizza-precio {
+    -fx-text-fill: #8A070E;
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.tarjeta-pizza .btn-comprar {
+    -fx-pref-width: 120px;
+}

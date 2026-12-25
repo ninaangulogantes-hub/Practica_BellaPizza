@@ -4,18 +4,21 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.propietario.ListadoController">
+<AnchorPane prefHeight="400.0" prefWidth="460.0" stylesheets="@../../../../styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.propietario.ListadoController">
    <children>
       <ImageView fitHeight="32.0" fitWidth="36.0" layoutX="73.0" layoutY="44.0" pickOnBounds="true" preserveRatio="true" />
-      <Label layoutX="130.0" layoutY="51.0" text="Listado de clientes" />
-      <TextField fx:id="txtBusqueda" layoutX="130.0" layoutY="83.0" prefHeight="25.0" prefWidth="366.0" promptText="Buscar clientes" />
-      <ImageView fitHeight="25.0" fitWidth="28.0" layoutX="109.0" layoutY="83.0" pickOnBounds="true" preserveRatio="true" />
-      <TableView fx:id="tvClientes" layoutX="40.0" layoutY="131.0" prefHeight="218.0" prefWidth="520.0">
+      <Label layoutX="18.0" layoutY="44.0" prefHeight="30.0" prefWidth="415.0" styleClass="cabeceras" text="Listado de clientes" />
+      <TextField fx:id="txtBusqueda" layoutX="64.0" layoutY="83.0" prefHeight="35.0" prefWidth="369.0" promptText="Buscar clientes" />
+      <ImageView fitHeight="35.0" fitWidth="42.0" layoutX="18.0" layoutY="83.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/propietario/listado/buscar.jpg" />
+         </image></ImageView>
+      <TableView fx:id="tvClientes" layoutX="18.0" layoutY="131.0" prefHeight="250.0" prefWidth="422.0">
         <columns>
-          <TableColumn fx:id="colNombre" prefWidth="127.33334350585938" text="Nombre" />
-          <TableColumn fx:id="colUsuario" prefWidth="130.6666717529297" text="Usuario" />
-            <TableColumn fx:id="colCorreo" prefWidth="157.0" text="Correo" />
-            <TableColumn fx:id="colAcciones" prefWidth="104.66665649414062" text="Acciones" />
+          <TableColumn fx:id="colNombre" prefWidth="66.00000381469727" text="Nombre" />
+          <TableColumn fx:id="colUsuario" prefWidth="107.0" text="Usuario" />
+            <TableColumn fx:id="colCorreo" prefWidth="108.19999694824219" text="Correo" />
+            <TableColumn fx:id="colAcciones" prefWidth="243.199951171875" text="Acciones" />
         </columns>
       </TableView>
    </children>

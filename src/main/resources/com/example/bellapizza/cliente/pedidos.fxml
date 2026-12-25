@@ -1,28 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.*?>
-<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.cliente.PedidosController">
+<AnchorPane prefHeight="400.0" prefWidth="460.0" stylesheets="@../../../../styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.cliente.PedidosController">
    <children>
-      <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="53.0" layoutY="31.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../images/cliente/pedidos/iconoCompra.png" />
-         </image></ImageView>
-      <Label layoutX="111.0" layoutY="35.0" prefHeight="31.0" prefWidth="98.0" text="Pedidos">
+      <Label layoutX="26.0" layoutY="49.0" prefHeight="42.0" prefWidth="407.0" styleClass="cabeceras" text="Pedidos">
          <font>
             <Font name="Inter Regular" size="20.0" />
          </font></Label>
-      <TableView fx:id="tablaPedidos" layoutX="53.0" layoutY="82.0" prefHeight="249.0" prefWidth="476.0">
+      <TableView fx:id="tablaPedidos" layoutX="21.0" layoutY="103.0" prefHeight="214.0" prefWidth="418.0">
         <columns>
-          <TableColumn fx:id="colFecha" prefWidth="122.0" text="Fecha" />
-            <TableColumn fx:id="colPizza" prefWidth="122.0" text="Pizza comprada" />
-            <TableColumn fx:id="colPrecio" prefWidth="123.0" text="Precio" />
-            <TableColumn fx:id="colEstado" prefWidth="108.0" text="Estado " />
+          <TableColumn fx:id="colFecha" prefWidth="120.39999008178711" text="Fecha" />
+            <TableColumn fx:id="colPizza" prefWidth="103.60000610351562" text="Pizza comprada" />
+            <TableColumn fx:id="colPrecio" prefWidth="62.80000305175781" text="Precio" />
+            <TableColumn fx:id="colEstado" prefWidth="193.20001220703125" text="Estado " />
         </columns>
       </TableView>
-      <Button layoutX="435.0" layoutY="349.0" mnemonicParsing="false" onAction="#volver" text="Volver al Inicio" />
+      <Button layoutX="27.0" layoutY="330.0" mnemonicParsing="false" onAction="#volver" prefHeight="31.0" prefWidth="53.0" text="↩" />
    </children>
 </AnchorPane>

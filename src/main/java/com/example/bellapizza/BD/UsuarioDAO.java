@@ -3,6 +3,7 @@ package com.example.bellapizza.BD;
 import com.example.bellapizza.entities.Pedidos;
 import com.example.bellapizza.entities.Pizza;
 import com.example.bellapizza.entities.Usuario;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -48,60 +49,11 @@ public class UsuarioDAO {
         return ps.executeQuery().next();
     }
 
-    //  Funcion que rellena la carta.
-    public static ArrayList<String> obtenerCarta() throws SQLException {
-        String sql = "SELECT nombre, precio FROM pizzas";
-        ArrayList<String> carta = new ArrayList<>();
-
-        try (Connection con = ConexionBD.abrirConexion();
-             PreparedStatement ps = con.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
-
-            while (rs.next()) {
-                String nombre = rs.getString("nombre");
-                double precio = rs.getDouble("precio");
-
-                // 0, 2, 4
-                carta.add(nombre);
-                // 1, 3, 5
-//              Esto convierte el double a String añade literal lo que aparece entre parentesis.
-                carta.add(String.format("%.2f €", precio));
-            }
-        }
-        return carta;
-    }
-
-//  Funcion que realiza el pedido.
-    public static boolean realizarPedido(int idUsuario, int idPizza, int cantidad, double precioUnitario) {
-        String sql = "INSERT INTO pedidos (id_usuario, id_pizza, fecha, cantidad, precio, importe, estado) " +
-                "VALUES (?, ?, NOW(), ?, ?, ?, 'Pendiente')";
-
-        double importe = cantidad * precioUnitario;
-
-        try (Connection con = ConexionBD.abrirConexion();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-
-            ps.setInt(1, idUsuario);
-            ps.setInt(2, idPizza);
-            ps.setInt(3, cantidad);
-            ps.setDouble(4, precioUnitario);
-            ps.setDouble(5, importe);
-
-            return ps.executeUpdate() > 0;
-
-        } catch (SQLException e) {
-            System.out.println("Error al realizar el pedido: " + e.getMessage());
-            return false;
-        }
-    }
-
-//  Metodo que permite al propietario gestionar las pizzas.
     public static ArrayList<Pizza> rellenarGestion() {
-
         ArrayList<Pizza> pizzas = new ArrayList<>();
+        java.util.Random random = new java.util.Random();
 
-        String sql = "SELECT id, nombre, descripcion, precio, imagen, activa " +
-                "FROM pizzas WHERE activa = TRUE ORDER BY nombre";
+        String sql = "select id, nombre, descripcion, precio, imagen from pizzas where activa = true order by nombre";
 
         try (Connection con = ConexionBD.abrirConexion();
              PreparedStatement ps = con.prepareStatement(sql);
@@ -114,7 +66,8 @@ public class UsuarioDAO {
                 pizza.setDescripcion(rs.getString("descripcion"));
                 pizza.setPrecio(rs.getDouble("precio"));
                 pizza.setImagen(rs.getString("imagen"));
-                pizza.setActiva(rs.getBoolean("activa"));
+//              Genera stock alearorio, no estaba especificado en el enunciado no sabia como gestionarlo sin un atributo en el objeto
+                pizza.setStock((random.nextInt(4) + 3) * 10);
                 pizzas.add(pizza);
             }
         } catch (SQLException e) {
@@ -124,9 +77,9 @@ public class UsuarioDAO {
         return pizzas;
     }
 
-//  Funcion que da de baja una pizza
+    //  Funcion que da de baja una pizza
     public static boolean darDeBajaPizza(int idPizza) {
-        String sql = "UPDATE pizzas SET activa = FALSE WHERE id = ?";
+        String sql = "update pizzas set activa = false where id = ?";
 
         try (Connection con = ConexionBD.abrirConexion();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -142,7 +95,7 @@ public class UsuarioDAO {
 
     //  Funcion que comprueba el tipo de usuario al acceder al Inicio.
     public static boolean comprobarTipo(String usuario, String contrasena) throws SQLException {
-        String sql = "SELECT tipo FROM usuarios WHERE usuario = ? AND password = ? AND activo = TRUE";
+        String sql = "select tipo from usuarios where usuario = ? and password = ? and activo = true";
 
         try (Connection con = ConexionBD.abrirConexion();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -162,7 +115,7 @@ public class UsuarioDAO {
     //  Funcion que devuelve el objeto Usuario para determinar quien entra en el programa.
     public static Usuario recogerUsuario(String usuario) {
 
-        String sql = "SELECT id, nombre, usuario, email, password, tipo FROM usuarios WHERE usuario = ?";
+        String sql = "select id, nombre, usuario, email, password, tipo from usuarios where usuario = ?";
 
         Usuario u = new Usuario();
 
@@ -191,51 +144,75 @@ public class UsuarioDAO {
         return u;
     }
 
-    //    Funcion que realiza un pedido
+    // Funcion que realiza un pedido
     public static boolean realizarPedido(String nombreUsuario, String nombrePizza, int cantidad) {
-        String sqlPizza = "SELECT id, precio FROM pizzas WHERE nombre = ? AND activa = TRUE";
-        String sqlUsuario = "SELECT id FROM usuarios WHERE usuario = ? AND activo = TRUE";
+        if (cantidad <= 0) {
+            return false;
+        }
+
+        String sqlPizza = "select id, precio from pizzas where nombre = ? and activa = true";
+        String sqlUsuario = "select id from usuarios where usuario = ? and activo = true";
         String sqlInsert = "INSERT INTO pedidos (id_usuario, id_pizza, fecha, cantidad, precio, importe, estado) " +
-                "VALUES (?, ?, NOW(), ?, ?, ?, 'Pendiente')";
+                "values(?, ?, NOW(), ?, ?, ?, 'Pendiente')";
 
         try (Connection con = ConexionBD.abrirConexion()) {
-            int idPizza = -1;
-            double precioUnitario = 0.0;
+//          Para que se manden juntas las sentencias sql no tener que hacer varias
+            con.setAutoCommit(false);
 
-            try (PreparedStatement psPizza = con.prepareStatement(sqlPizza)) {
-                psPizza.setString(1, nombrePizza);
-                try (ResultSet rs = psPizza.executeQuery()) {
-                    if (rs.next()) {
+            try {
+                int idPizza;
+                double precioUnitario;
+
+                try (PreparedStatement psPizza = con.prepareStatement(sqlPizza)) {
+                    psPizza.setString(1, nombrePizza);
+                    try (ResultSet rs = psPizza.executeQuery()) {
+                        if (!rs.next()) {
+//                          rollback mysql igual al de emilio
+                            con.rollback();
+                            return false;
+                        }
                         idPizza = rs.getInt("id");
                         precioUnitario = rs.getDouble("precio");
-                    } else {
-                        return false;
                     }
                 }
-            }
 
-            int idUsuario = -1;
-            try (PreparedStatement psUser = con.prepareStatement(sqlUsuario)) {
-                psUser.setString(1, nombreUsuario);
-                try (ResultSet rs = psUser.executeQuery()) {
-                    if (rs.next()) {
+                int idUsuario;
+                try (PreparedStatement psUser = con.prepareStatement(sqlUsuario)) {
+                    psUser.setString(1, nombreUsuario);
+                    try (ResultSet rs = psUser.executeQuery()) {
+                        if (!rs.next()) {
+                            con.rollback();
+                            return false;
+                        }
                         idUsuario = rs.getInt("id");
-                    } else {
-                        return false;
                     }
                 }
-            }
 
-            double importeTotal = precioUnitario * cantidad;
+                double importeTotal = precioUnitario * cantidad;
+                boolean insertado;
+                try (PreparedStatement psInsert = con.prepareStatement(sqlInsert)) {
+                    psInsert.setInt(1, idUsuario);
+                    psInsert.setInt(2, idPizza);
+                    psInsert.setInt(3, cantidad);
+                    psInsert.setDouble(4, precioUnitario);
+                    psInsert.setDouble(5, importeTotal);
 
-            try (PreparedStatement psInsert = con.prepareStatement(sqlInsert)) {
-                psInsert.setInt(1, idUsuario);
-                psInsert.setInt(2, idPizza);
-                psInsert.setInt(3, cantidad);
-                psInsert.setDouble(4, precioUnitario);
-                psInsert.setDouble(5, importeTotal);
+                    insertado = psInsert.executeUpdate() > 0;
+                }
 
-                return psInsert.executeUpdate() > 0;
+                if (!insertado) {
+                    con.rollback();
+                    return false;
+                }
+
+                con.commit();
+                return true;
+
+            } catch (SQLException e) {
+                con.rollback();
+                throw e;
+            } finally {
+                con.setAutoCommit(true);
             }
 
         } catch (SQLException e) {
@@ -250,11 +227,7 @@ public class UsuarioDAO {
 
         ArrayList<Pedidos> lista = new ArrayList<>();
 
-        String sql = "SELECT p.fecha, pz.nombre AS pizza, p.importe AS precio, p.estado " +
-                "FROM pedidos p " +
-                "INNER JOIN pizzas pz ON p.id_pizza = pz.id " +
-                "WHERE p.id_usuario = ? " +
-                "ORDER BY p.fecha DESC";
+        String sql = "select p.fecha, pz.nombre as pizza, p.importe as precio, p.estado from pedidos p inner join pizzas pz on p.id_pizza = pz.id where p.id_usuario = ? order by p.fecha desc";
 
         try (Connection con = ConexionBD.abrirConexion();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -313,7 +286,7 @@ public class UsuarioDAO {
 
         List<Usuario> lista = new ArrayList<>();
 
-        String sql = "SELECT id, nombre, usuario, email, activo FROM usuarios WHERE tipo = 'cliente' AND (nombre LIKE ? OR usuario LIKE ? OR email LIKE ?) AND activo = true ORDER BY nombre";
+        String sql = "select id, nombre, usuario, email, activo from usuarios where tipo = 'cliente' and (nombre like ? OR usuario like ? OR email like ?) and activo = true order by nombre";
 
         try (Connection con = ConexionBD.abrirConexion();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -347,13 +320,13 @@ public class UsuarioDAO {
     //  Metodo que actualiza el estado de un cliente.
     public static boolean darDeBajaCliente(int id) {
 
-        String sql = "UPDATE usuarios SET activo = FALSE WHERE id = ? AND tipo = 'cliente'";
+        String sql = "update usuarios set activo = false where id = ? and tipo = 'cliente'";
 
         try (Connection con = ConexionBD.abrirConexion();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setInt(1, id);
-            System.out.println("cliente con id "+id+" borrado");
+            System.out.println("cliente con id " + id + " borrado");
             return ps.executeUpdate() > 0;
 
         } catch (SQLException e) {
@@ -362,16 +335,11 @@ public class UsuarioDAO {
         }
     }
 
-// Metodo que hace top 5 clientes segun numero de pedidos.
+    //  Metodo que hace top 5 clientes segun numero de pedidos.
     public static ArrayList<String[]> crearTop() {
         ArrayList<String[]> ranking = new ArrayList<>();
 
-        String sql = "SELECT u.nombre, COUNT(*) AS totalPedidos " +
-                "FROM pedidos p " +
-                "INNER JOIN usuarios u ON p.id_usuario = u.id " +
-                "GROUP BY u.id, u.nombre " +
-                "ORDER BY totalPedidos DESC, u.nombre ASC " +
-                "LIMIT 5";
+        String sql = "select u.nombre, count(*) as totalPedidos from pedidos p inner join usuarios u on p.id_usuario = u.id group by u.id, u.nombre order by totalPedidos desc, u.nombre asc LIMIT 5";
 
         try (Connection con = ConexionBD.abrirConexion();
              PreparedStatement ps = con.prepareStatement(sql);
@@ -393,9 +361,9 @@ public class UsuarioDAO {
         return ranking;
     }
 
+    //  Funcion que inserta las pizzas
     public static boolean insertarPizza(Pizza pizza) {
-        String sql = "INSERT INTO pizzas (nombre, descripcion, precio, imagen, activa) " +
-                "VALUES (?, ?, ?, ?, TRUE)";
+        String sql = "insert into pizzas (nombre, descripcion, precio, imagen, activa) values (?, ?, ?, ?, true)";
 
         try (Connection con = ConexionBD.abrirConexion();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -413,9 +381,9 @@ public class UsuarioDAO {
         }
     }
 
+    //  Funcion que actualiza las pizzas
     public static boolean actualizarPizza(Pizza pizza) {
-        String sql = "UPDATE pizzas SET nombre = ?, descripcion = ?, precio = ?, imagen = ? " +
-                "WHERE id = ?";
+        String sql = "update pizzas set nombre = ?, descripcion = ?, precio = ?, imagen = ? where id = ?";
 
         try (Connection con = ConexionBD.abrirConexion();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -429,6 +397,67 @@ public class UsuarioDAO {
             return ps.executeUpdate() > 0;
         } catch (SQLException e) {
             System.out.println("Error al actualizar la pizza: " + e.getMessage());
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public static ArrayList<Pedidos> listarPedidosPropietario() {
+        ArrayList<Pedidos> lista = new ArrayList<>();
+
+        String sql = "select p.id, p.fecha, pz.nombre as pizza, p.importe as precio, p.estado from pedidos p, pizzas pz where p.id_pizza = pz.id order by p.fecha DESC";
+
+        try (Connection con = ConexionBD.abrirConexion();
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+
+            while (rs.next()) {
+                Pedidos pedido = new Pedidos();
+                pedido.setId(rs.getInt("id"));
+                pedido.setFecha(rs.getString("fecha"));
+                pedido.setPizza(rs.getString("pizza"));
+                pedido.setPrecio(rs.getString("precio"));
+                pedido.setEstado(rs.getString("estado"));
+                lista.add(pedido);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return lista;
+    }
+
+    public static boolean actualizarEstadoPedido(int idPedido, String nuevoEstado) {
+        String sql = "update pedidos set estado = ? where id = ?";
+
+        try (Connection con = ConexionBD.abrirConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, nuevoEstado);
+            ps.setInt(2, idPedido);
+            return ps.executeUpdate() > 0;
+
+        } catch (SQLException e) {
+            return false;
+        }
+    }
+
+    public boolean actualizarUsuario(Usuario usuario) {
+        if (usuario == null) {
+            return false;
+        }
+
+        String sql = "update usuarios set nombre = ?, usuario = ?, email = ?, password = ? where id = ?";
+        try (Connection con = ConexionBD.abrirConexion();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, usuario.getNombre());
+            ps.setString(2, usuario.getUsuario());
+            ps.setString(3, usuario.getEmail());
+            ps.setString(4, usuario.getPassword());
+            ps.setInt(5, usuario.getId());
+
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
             e.printStackTrace();
             return false;
         }

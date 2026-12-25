@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Pedidos {
+    private int id;
     private String fecha;
     private String pizza;
     private String precio;

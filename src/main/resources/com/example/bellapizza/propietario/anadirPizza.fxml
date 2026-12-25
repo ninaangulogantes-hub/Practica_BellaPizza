@@ -1,70 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<VBox spacing="12" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.propietario.AnadirPizzaController">
-    <padding>
-        <Insets bottom="20" left="20" right="20" top="20" />
-    </padding>
-
-    <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Nueva pizza">
-      <font>
-         <Font name="Inter Regular" size="12.0" />
-      </font></Label>
-
-    <Label text="Nombre">
-      <font>
-         <Font name="Inter Regular" size="12.0" />
-      </font></Label>
-    <TextField fx:id="txtNombre" promptText="Ej. Barbacoa">
-      <font>
-         <Font name="Inter Regular" size="12.0" />
-      </font></TextField>
-
-    <Label text="Descripción">
-      <font>
-         <Font name="Inter Regular" size="12.0" />
-      </font></Label>
-    <TextArea fx:id="txtDescripcion" prefRowCount="3" promptText="Ingredientes y detalles" wrapText="true">
-      <font>
-         <Font name="Inter Regular" size="12.0" />
-      </font></TextArea>
-
-    <Label text="Precio (€)">
-      <font>
-         <Font name="Inter Regular" size="12.0" />
-      </font></Label>
-    <TextField fx:id="txtPrecio" promptText="Ej. 11.50">
-      <font>
-         <Font name="Inter Regular" size="12.0" />
-      </font></TextField>
-
-    <Label text="Imagen">
-      <font>
-         <Font name="Inter Regular" size="12.0" />
-      </font></Label>
-    <HBox spacing="8">
-        <TextField fx:id="txtImagen" promptText="Nombre o ruta relativa" HBox.hgrow="ALWAYS">
+<AnchorPane prefHeight="400.0" prefWidth="460.0" stylesheets="@../../../../styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.propietario.AnadirPizzaController">
+   <children>
+   
+          <Label layoutX="52.0" layoutY="23.0" prefHeight="34.0" prefWidth="399.0" style="-fx-font-size: 18px; -fx-font-weight: bold;" styleClass="cabeceras" text="Nueva pizza">
          <font>
             <Font name="Inter Regular" size="12.0" />
-         </font></TextField>
-        <Button onAction="#seleccionarImagen" text="Examinar">
+         </font>
+      </Label>
+   
+          <Label layoutX="52.0" layoutY="81.0" text="Nombre:" underline="true">
          <font>
             <Font name="Inter Regular" size="12.0" />
-         </font></Button>
-    </HBox>
-
-    <HBox alignment="CENTER_RIGHT" spacing="10">
-        <Button onAction="#volver" text="Volver">
+         </font>
+      </Label>
+       <TextField fx:id="txtNombre" layoutX="156.0" layoutY="72.0" prefHeight="34.0" prefWidth="298.0" promptText="Ej. Barbacoa">
          <font>
             <Font name="Inter Regular" size="12.0" />
-         </font></Button>
-        <Button onAction="#guardarPizza" text="Guardar">
+         </font>
+      </TextField>
+   
+          <Label layoutX="52.0" layoutY="171.0" text="Descripción:" underline="true">
          <font>
             <Font name="Inter Regular" size="12.0" />
-         </font></Button>
-    </HBox>
-</VBox>
+         </font>
+      </Label>
+       <TextArea fx:id="txtDescripcion" layoutX="156.0" layoutY="146.0" prefHeight="66.0" prefRowCount="3" prefWidth="298.0" promptText="Ingredientes y detalles" wrapText="true">
+         <font>
+            <Font name="Inter Regular" size="12.0" />
+         </font>
+      </TextArea>
+   
+          <Label layoutX="52.0" layoutY="256.0" text="Precio (€)" underline="true">
+         <font>
+            <Font name="Inter Regular" size="12.0" />
+         </font>
+      </Label>
+       <TextField fx:id="txtPrecio" layoutX="154.0" layoutY="247.0" prefHeight="34.0" prefWidth="298.0" promptText="Ej. 11.50">
+         <font>
+            <Font name="Inter Regular" size="12.0" />
+         </font>
+      </TextField>
+   
+          <Label layoutX="52.0" layoutY="323.0" text="Imagen:" underline="true">
+         <font>
+            <Font name="Inter Regular" size="12.0" />
+         </font>
+      </Label>
+       <HBox layoutX="154.0" layoutY="314.0" prefHeight="34.0" prefWidth="298.0" spacing="8">
+           <TextField fx:id="txtImagen" prefHeight="34.0" prefWidth="175.0" promptText="Nombre o ruta relativa" HBox.hgrow="ALWAYS">
+            <font>
+               <Font name="Inter Regular" size="12.0" />
+            </font>
+         </TextField>
+           <Button alignment="CENTER" contentDisplay="CENTER" onAction="#seleccionarImagen" prefHeight="34.0" prefWidth="102.0" text="Examinar">
+            <font>
+               <Font name="Inter Regular" size="12.0" />
+            </font>
+         </Button>
+       </HBox>
+        <Button layoutX="52.0" layoutY="362.0" onAction="#volver" prefHeight="23.0" prefWidth="36.0" text="↩">
+         <font>
+            <Font name="Inter Regular" size="12.0" />
+         </font>
+      </Button>
+        <Button layoutX="90.0" layoutY="362.0" onAction="#guardarPizza" prefHeight="24.0" prefWidth="87.0" text="Guardar">
+         <font>
+            <Font name="Inter Regular" size="48.0" />
+         </font>
+      </Button>
+   </children>
+</AnchorPane>

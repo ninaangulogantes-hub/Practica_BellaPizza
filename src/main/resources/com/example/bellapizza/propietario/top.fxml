@@ -5,23 +5,22 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.propietario.TopController">
+<AnchorPane prefHeight="400.0" prefWidth="460.0" stylesheets="@../../../../styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.propietario.TopController">
    <children>
-      <ImageView fitHeight="43.0" fitWidth="56.0" layoutX="68.0" layoutY="29.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="66.0" fitWidth="62.0" layoutX="20.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../images/propietario/drawer/iconoTop.png" />
+            <Image url="@../images/propietario/pedidos/top.jpg" />
          </image></ImageView>
-      <Label layoutX="134.0" layoutY="42.0" text="Clientes que compran">
+      <Label layoutX="96.0" layoutY="38.0" prefHeight="30.0" prefWidth="342.0" styleClass="cabeceras" text="Clientes que compran">
          <font>
             <Font name="Inter Regular" size="12.0" />
          </font></Label>
-      <TableView fx:id="tvTop" layoutX="68.0" layoutY="100.0" prefHeight="235.0" prefWidth="467.0">
+      <TableView fx:id="tvTop" layoutX="20.0" layoutY="96.0" prefHeight="282.0" prefWidth="421.0">
         <columns>
-            <TableColumn fx:id="colPosicion" prefWidth="58.20001220703125" text="Posición" />
-          <TableColumn fx:id="colCliente" prefWidth="101.80001831054688" text="Cliente" />
-          <TableColumn fx:id="colPedidos" prefWidth="537.3999481201172" text="Nº de pedidos" />
+            <TableColumn fx:id="colPosicion" prefWidth="68.59997177124023" sortType="DESCENDING" text="Posición" />
+          <TableColumn fx:id="colCliente" prefWidth="93.0" sortType="DESCENDING" text="Cliente" />
+          <TableColumn fx:id="colPedidos" prefWidth="250.0" sortType="DESCENDING" text="Nº de pedidos" />
         </columns>
       </TableView>
-      <Button fx:id="volver" mnemonicParsing="false" onAction="#volver" text="Volver" />
    </children>
 </AnchorPane>

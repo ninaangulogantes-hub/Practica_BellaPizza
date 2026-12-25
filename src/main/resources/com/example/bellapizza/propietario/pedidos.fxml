@@ -5,24 +5,24 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane mouseTransparent="true" prefHeight="405.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.propietario.PedidosController">
+<AnchorPane prefHeight="400.0" prefWidth="460.0" stylesheets="@../../../../styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.propietario.PedidosController">
    <children>
-      <ImageView fitHeight="40.0" fitWidth="40.0" layoutX="83.0" layoutY="51.0" pickOnBounds="true" preserveRatio="true">
+      <TableView fx:id="tvPedidos" editable="true" layoutX="19.0" layoutY="100.0" prefHeight="257.0" prefWidth="418.0">
+        <columns>
+          <TableColumn fx:id="colCliente" prefWidth="67.20000457763672" text="ID Pedido" />
+          <TableColumn fx:id="colFecha" prefWidth="95.5999984741211" text="Fecha" />
+            <TableColumn fx:id="colPizzas" prefWidth="82.0" text="Pizzas" />
+            <TableColumn fx:id="colEstado" prefWidth="93.60000610351562" text="Estado " />
+            <TableColumn fx:id="colAcciones" prefWidth="148.79998779296875" text="Acciones" />
+        </columns>
+      </TableView>
+      <ImageView fitHeight="59.0" fitWidth="89.0" layoutX="14.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../images/cliente/pedidos/iconoCompra.png" />
+            <Image url="@../images/propietario/pedidos/pedidos.jpg" />
          </image></ImageView>
-      <Label layoutX="133.0" layoutY="55.0" prefHeight="31.0" prefWidth="98.0" text="Pedidos" textFill="#473c3c">
+      <Label layoutX="96.0" layoutY="34.0" prefHeight="31.0" prefWidth="335.0" styleClass="cabeceras" text="Pedidos" textFill="#473c3c">
          <font>
             <Font name="Inter Regular" size="24.0" />
          </font></Label>
-      <TableView layoutX="83.0" layoutY="100.0" prefHeight="249.0" prefWidth="476.0">
-        <columns>
-          <TableColumn prefWidth="88.33332824707031" text="Cliente" />
-          <TableColumn prefWidth="112.0" text="Fecha" />
-            <TableColumn prefWidth="83.33334350585938" text="Pizzas" />
-            <TableColumn prefWidth="98.33331298828125" text="Estado " />
-            <TableColumn prefWidth="96.6666259765625" text="Acciones" />
-        </columns>
-      </TableView>
    </children>
 </AnchorPane>

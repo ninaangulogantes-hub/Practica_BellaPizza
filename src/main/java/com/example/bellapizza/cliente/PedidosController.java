@@ -40,7 +40,7 @@ public class PedidosController {
 
         if (com.example.bellapizza.InicioController.usuarioLog != null) {
             idUsuario = com.example.bellapizza.InicioController.usuarioLog.getId();
-            System.out.println("ID usuario loggeado -> " + idUsuario);
+//            System.out.println("id usuario loggeado  " + idUsuario);
         }
 
         if (idUsuario != 0) {

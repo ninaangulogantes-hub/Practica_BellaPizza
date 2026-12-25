@@ -4,18 +4,19 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.propietario.DrawerController">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" stylesheets="@../../../../styles.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.bellapizza.propietario.DrawerController">
    <children>
-      <BorderPane prefHeight="407.0" prefWidth="600.0">
+      <BorderPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
          <left>
-            <VBox prefHeight="400.0" prefWidth="129.0" BorderPane.alignment="CENTER">
+            <VBox prefHeight="400.0" prefWidth="151.0" BorderPane.alignment="CENTER">
                <children>
-                  <ImageView fitHeight="60.0" fitWidth="60.0" pickOnBounds="true" preserveRatio="true" translateX="35.0">
+                  <ImageView fitHeight="85.0" fitWidth="151.0" nodeOrientation="INHERIT" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../images/propietario/drawer/iconoPizza.png" />
+                        <Image url="@../images/propietario/drawer/pizzaHeader.jpg" />
                      </image></ImageView>
-                  <Button mnemonicParsing="false" onAction="#abrirInicio" prefHeight="40.0" prefWidth="134.0" text="Inicio">
+                  <Button mnemonicParsing="false" onAction="#abrirInicio" prefHeight="14.0" prefWidth="138.0" text="Inicio">
                      <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" translateX="-23.0">
                            <image>
@@ -25,17 +26,23 @@
                      <VBox.margin>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </VBox.margin>
+                     <font>
+                        <Font size="11.0" />
+                     </font>
                   </Button>
                   <Button mnemonicParsing="false" onAction="#mostrarPizzas" prefHeight="43.0" prefWidth="137.0" text="Pizzas">
                      <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" translateX="-20.0">
                            <image>
-                              <Image url="@../images/propietario/drawer/iconoPizza.png" />
+                              <Image url="@../images/propietario/drawer/pizza1.png" />
                            </image></ImageView>
                      </graphic>
                      <VBox.margin>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-                     </VBox.margin></Button>
+                     </VBox.margin>
+                     <font>
+                        <Font size="11.0" />
+                     </font></Button>
                   <Button mnemonicParsing="false" onAction="#mostrarClientes" prefHeight="42.0" prefWidth="138.0" text="Clientes">
                      <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" translateX="-17.0">
@@ -46,19 +53,25 @@
                      <VBox.margin>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </VBox.margin>
+                     <font>
+                        <Font size="11.0" />
+                     </font>
                   </Button>
-                  <Button mnemonicParsing="false" onAction="#mostrarTop" prefHeight="38.0" prefWidth="142.0" text="Top Clientes">
+                  <Button mnemonicParsing="false" onAction="#mostrarTop" prefHeight="38.0" prefWidth="140.0" text="Top Clientes">
                      <graphic>
-                        <ImageView fx:id="top" fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" translateX="-7.0">
+                        <ImageView fx:id="top" fitHeight="34.0" fitWidth="40.0" pickOnBounds="true" preserveRatio="true" translateX="-7.0">
                            <image>
-                              <Image url="@../images/propietario/drawer/iconoTop.png" />
+                              <Image url="@../images/propietario/drawer/top.png" />
                            </image></ImageView>
                      </graphic>
                      <VBox.margin>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </VBox.margin>
+                     <font>
+                        <Font size="11.0" />
+                     </font>
                   </Button>
-                  <Button mnemonicParsing="false" onAction="#abrirPedidos" prefHeight="41.0" prefWidth="133.0" text="Pedidos">
+                  <Button mnemonicParsing="false" onAction="#abrirPedidos" prefHeight="42.0" prefWidth="139.0" text="Pedidos">
                      <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" translateX="-17.0">
                            <image>
@@ -68,8 +81,19 @@
                      <VBox.margin>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </VBox.margin>
+                     <font>
+                        <Font size="11.0" />
+                     </font>
                   </Button>
-                  <Button mnemonicParsing="false" onAction="#cerrarSesion" prefHeight="38.0" prefWidth="139.0" text="Cerrar sesión">
+                  <Button mnemonicParsing="false" onAction="#abrirPerfil" prefHeight="39.0" prefWidth="140.0" text="Mi Perfil">
+                     <graphic>
+                        <ImageView fitHeight="31.0" fitWidth="43.0" pickOnBounds="true" preserveRatio="true" translateX="-10.0">
+                           <image>
+                              <Image url="@../images/propietario/drawer/perfil.png" />
+                           </image>
+                        </ImageView>
+                     </graphic></Button>
+                  <Button mnemonicParsing="false" onAction="#cerrarSesion" prefHeight="38.0" prefWidth="140.0" text="Cerrar sesión">
                      <graphic>
                         <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true" translateX="-7.0">
                            <image>
@@ -79,12 +103,15 @@
                      <VBox.margin>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </VBox.margin>
+                     <font>
+                        <Font size="11.0" />
+                     </font>
                   </Button>
                </children>
             </VBox>
          </left>
          <center>
-            <AnchorPane fx:id="contenedorContenido" prefHeight="400.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
+            <AnchorPane fx:id="contenedorContenido" BorderPane.alignment="CENTER" />
          </center></BorderPane>
    </children>
 </AnchorPane>

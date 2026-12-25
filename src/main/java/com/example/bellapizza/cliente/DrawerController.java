@@ -1,5 +1,6 @@
 package com.example.bellapizza.cliente;
 
+import com.example.bellapizza.InicioController;
 import com.example.bellapizza.entities.Usuario;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -18,12 +19,6 @@ import java.io.IOException;
 public class DrawerController {
     @FXML
     private StackPane contenedorContenido;
-    private Usuario usuarioActual;
-
-    public void setUsuarioActual(Usuario usuarioActual) {
-        this.usuarioActual = usuarioActual;
-        cargarVista("/com/example/bellapizza/cliente/inicio.fxml");
-    }
 
     @FXML
     public void initialize() {
@@ -31,17 +26,14 @@ public class DrawerController {
     }
 
     @FXML
-    private void cargarVista(String ruta) {
-
+    public void cargarVista(String rutaFxml) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(ruta));
-            Parent vista = loader.load();
+            Parent vista = FXMLLoader.load(getClass().getResource(rutaFxml));
             contenedorContenido.getChildren().clear();
             contenedorContenido.getChildren().add(vista);
         } catch (IOException e) {
-            System.out.println("Error al cargar la vista: " + e.getMessage());
+            e.printStackTrace();
         }
-
     }
 
     public void abrirInicio(ActionEvent actionEvent) {
@@ -57,7 +49,20 @@ public class DrawerController {
     }
 
     public void abrirPerfil(ActionEvent actionEvent) {
-        cargarVista("/com/example/bellapizza/cliente/perfil.fxml");
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/example/bellapizza/cliente/perfil.fxml")
+            );
+            Parent root = loader.load();
+
+            PerfilCotroller controller = loader.getController();
+            controller.cargarUsuario(InicioController.usuarioLog.getUsuario());
+
+
+            contenedorContenido.getChildren().setAll(root);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     public void cerrarSesion(ActionEvent actionEvent) throws IOException {

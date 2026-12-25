@@ -34,8 +34,14 @@ public class DrawerController {
 
             contenedorContenido.getChildren().clear();
 
+            AnchorPane.setTopAnchor(vista, 0.0);
+            AnchorPane.setBottomAnchor(vista, 0.0);
+            AnchorPane.setLeftAnchor(vista, 0.0);
+            AnchorPane.setRightAnchor(vista, 0.0);
+
             contenedorContenido.getChildren().add(vista);
         } catch (IOException e) {
+            e.printStackTrace();
         }
 
     }
@@ -70,4 +76,5 @@ public class DrawerController {
     public void mostrarTop(ActionEvent actionEvent) {
         cargarVista("/com/example/bellapizza/propietario/top.fxml");
     }
+    public void abrirPerfil(ActionEvent actionEvent){cargarVista("/com/example/bellapizza/propietario/perfil.fxml");}
 }
